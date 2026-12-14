@@ -65,5 +65,5 @@ Los casos de West y CyD eran honestos, pero hablaban más de lo que no se afirma
 
 ## Dudas abiertas
 
-- **MARCOR.** El perfil maestro (2026-12-06) dice «Analista Informático» y una plataforma con Next.js, FastAPI y PostgreSQL. El sitio dice «Desarrollo Informático» y Next.js, NestJS y Python. No se cambia hasta que Francisco confirme cuál es correcto.
+- **MARCOR (resuelta el 2026-12-14).** Francisco confirmó que lo correcto es lo que dijo en la conversación: cargo «Desarrollo Informático» y stack Next.js, NestJS, Python, Dokploy, agentes de IA, Claude y Codex. El sitio ya lo muestra así y no cambia. El perfil maestro está desactualizado en ese punto.
 - **Documentos anteriores.** Las especificaciones 002 a 006 y el historial de Git nombran al cliente de West. El repositorio es público.

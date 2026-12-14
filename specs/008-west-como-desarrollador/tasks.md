@@ -7,7 +7,7 @@ El cambio es de contenido y reutiliza los componentes de SPEC-006 (`ProcessFlow`
 - [x] T3 (R5) Inicio (`home.experience`) y Trayectoria (`pages.ts`): relatos, formación y alcance.
 - [x] T4 (R6) `stack.ts`: tecnologías nuevas y la capa «Optimización y rutas».
 - [x] T5 Pruebas de los escenarios 1 a 4, incluida la ausencia de nombres de clientes y productos.
-- [ ] T6 MARCOR, cuando Francisco resuelva la duda abierta.
+- [x] T6 MARCOR: Francisco confirmó cargo y stack; el caso queda como está.
 
 ## Registro
 
