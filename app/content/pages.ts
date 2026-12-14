@@ -70,7 +70,8 @@ export const profilePage = {
     heading: 'Los mundos que me acompañan',
     paragraphs: [
       'Los videojuegos, la tecnología y el anime son parte de mis intereses, junto con la cultura hispana y la japonesa. De ahí vienen la luz, la exploración y el carácter pictórico de este portafolio.',
-      'Los vitrales son una forma de conectar las historias; las decisiones y la evidencia son lo que quiero que recuerdes.',
+      'Lo que más me gusta de los vitrales es la luz. Sin ella son vidrio y plomo; cuando el sol los atraviesa, llenan el lugar de colores. Con el software me pasa algo parecido: cobra sentido cuando las personas lo usan en su trabajo.',
+      'Por eso los vitrales conectan las historias de este portafolio, pero lo que quiero que recuerdes son las decisiones y la evidencia de cada caso.',
     ],
   },
 } as const

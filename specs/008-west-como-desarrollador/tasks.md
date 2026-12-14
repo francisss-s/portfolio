@@ -8,6 +8,7 @@ El cambio es de contenido y reutiliza los componentes de SPEC-006 (`ProcessFlow`
 - [x] T4 (R6) `stack.ts`: tecnologías nuevas y la capa «Optimización y rutas».
 - [x] T5 Pruebas de los escenarios 1 a 4, incluida la ausencia de nombres de clientes y productos.
 - [x] T7 Nombres genéricos en las especificaciones 002 a 007. La prueba de nombres pasa a verificar la descripción genérica: los nombres no se escriben en el repositorio público.
+- [x] T8 (R8) Texto de «Inspiración» en Perfil: la luz de los vitrales.
 - [x] T6 MARCOR: Francisco confirmó cargo y stack; el caso queda como está.
 
 ## Registro

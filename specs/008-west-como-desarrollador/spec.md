@@ -44,6 +44,10 @@ Los casos de West y CyD eran honestos, pero hablaban más de lo que no se afirma
 - **R6. Base técnica completa** en cada caso. `stack.ts` suma la capa «Optimización y rutas».
 - **R7. Un caso por empresa.** El caso de CyD pasa a llamarse «CyD Tecnología», como «West Ingeniería». La URL no cambia.
 
+## Ajuste adicional
+
+- **R8. Perfil, «Inspiración».** Pedido de Francisco el 2026-12-14: contar que la gracia de los vitrales es la luz, porque al atravesarlos el sol llena los lugares de colores. Se conecta con su motivación de ver su software en uso, según su perfil maestro.
+
 ## Restricciones
 
 - **No se publica** nada de lo siguiente, aunque esté en el perfil maestro:
