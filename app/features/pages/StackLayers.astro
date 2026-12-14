@@ -2,6 +2,7 @@
 import { caseHref } from '../../content/portfolio'
 import { casesUsing, stackLayers } from '../../content/stack'
 import { href } from '../../lib/href'
+import TechBadge from '../../ui/TechBadge.astro'
 
 const layers = stackLayers.map((layer, index) => ({
   ...layer,
@@ -24,7 +25,7 @@ const layers = stackLayers.map((layer, index) => ({
         <dl>
           {layer.rows.map((row) => (
             <div>
-              <dt>{row.tech}</dt>
+              <dt><TechBadge tech={row.tech} /></dt>
               <dd>
                 {row.uses.map((item) => (
                   <a class:list={{ work: item.category === 'laboral' }} href={href(caseHref(item))}>

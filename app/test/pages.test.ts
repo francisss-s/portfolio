@@ -183,7 +183,10 @@ describe('Casos', () => {
   it('cuenta MARCOR a grandes rasgos, con período, aportes y el flujo de bodega', async () => {
     const item = findCase('marcor')
     const { dom, doc } = await render(WorkCase, { props: { item }, url: '/trayectoria/marcor' })
-    expect([...doc.querySelectorAll('.meta dd')].map((node) => node.textContent)).toEqual(['Desarrollo Informático', 'Desde octubre de 2026', 'Experiencia actual', item.stack.join(' · ')])
+    expect([...doc.querySelectorAll('.meta dd')].slice(0, 3).map((node) => node.textContent)).toEqual(['Desarrollo Informático', 'Desde octubre de 2026', 'Experiencia actual'])
+    // Base técnica como badges (SPEC-009 R3, R4): el nombre es el texto; el logo o la pieza, decorativos.
+    expect([...doc.querySelectorAll('.meta .tech-name')].map((node) => node.textContent)).toEqual(item.stack)
+    for (const badge of doc.querySelectorAll('.meta .tech')) expect(badge.querySelector('svg, .tech-piece')?.getAttribute('aria-hidden')).toBe('true')
     expect([...doc.querySelectorAll('.contributions li')]).toHaveLength(item.contributions?.length ?? -1)
     expect([...doc.querySelectorAll('.margin-note')].map((node) => node.textContent)).toEqual(['01 / Contexto', '02 / Bodega', '03 / Herramientas', '04 / En construcción'])
     expect([...doc.querySelectorAll('.steps li strong')].map((node) => node.textContent)).toEqual(['Oficina Técnica', 'Adquisiciones', 'Bodega Central', 'Bodega de Obra'])

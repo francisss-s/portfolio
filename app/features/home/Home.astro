@@ -1,4 +1,5 @@
 ---
+import StackList from '../../ui/StackList.astro'
 import { Image } from 'astro:assets'
 import Vitral from '../../ui/Vitral.astro'
 import ProjectEntry from '../../ui/ProjectEntry.astro'
@@ -71,7 +72,7 @@ const workshop = cases.filter((item) => item.category !== 'laboral' && !stories.
             <ol aria-labelledby="flujo-inicio">{flowRoles.map((role) => <li>{role}</li>)}</ol>
           </div>
         )}
-        <ul class="stack-list" aria-label="Tecnologías">{currentWork.stack.map((tech) => <li>{tech}</li>)}</ul>
+        <StackList stack={currentWork.stack} />
         <span class="feature-cta" aria-hidden="true">Leer el caso ↗</span>
       </div>
     </article>

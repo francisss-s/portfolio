@@ -1,0 +1,12 @@
+---
+import TechBadge from './TechBadge.astro'
+
+interface Props { stack: readonly string[] }
+const { stack } = Astro.props
+---
+
+{stack.length > 0 && (
+  <ul class="stack-list" aria-label="Tecnologías">
+    {stack.map((tech) => <li><TechBadge tech={tech} /></li>)}
+  </ul>
+)}

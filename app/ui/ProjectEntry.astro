@@ -1,4 +1,5 @@
 ---
+import StackList from './StackList.astro'
 import type { HTMLAttributes } from 'astro/types'
 import { Image } from 'astro:assets'
 import { vitralQuality, vitrales, type ArtName } from './vitrales'
@@ -32,7 +33,7 @@ const thumbSize = thumb?.form === 'ventanal' ? { width: 75, height: 112, widths:
     <span class="entry-label">{label}</span>
     <Heading class="entry-title" style={caseSlug ? `view-transition-name: titulo-${caseSlug}; view-transition-class: titulo` : undefined}><a href={href}>{title}</a></Heading>
     <p class="entry-summary">{summary}</p>
-    {stack.length > 0 && <ul class="stack-list" aria-label="Tecnologías">{stack.map((tech) => <li>{tech}</li>)}</ul>}
+    <StackList stack={stack} />
     <span class="entry-cta" aria-hidden="true">Leer el caso ↗</span>
   </div>
 </article>

@@ -1,4 +1,5 @@
 ---
+import StackList from '../../ui/StackList.astro'
 import { Image } from 'astro:assets'
 import PageOpening from '../../ui/PageOpening.astro'
 import { vitralQuality, vitrales } from '../../ui/vitrales'
@@ -32,7 +33,7 @@ const stops = trajectory.stops.map((stop) => ({ ...stop, item: findCase(stop.cas
             <p class="stop-role">{stop.role}</p>
             <p class="stop-lead">{stop.heading}</p>
             {stop.paragraphs.map((paragraph) => <p class="stop-text">{paragraph}</p>)}
-            {stop.item.stack.length > 0 && <ul class="stack-list" aria-label="Tecnologías">{stop.item.stack.map((tech) => <li>{tech}</li>)}</ul>}
+            <StackList stack={stop.item.stack} />
             <a class="text-link" href={href(`trayectoria/${stop.item.slug}`)}>{stop.linkLabel} <span aria-hidden="true">↗</span></a>
           </div>
         </article>

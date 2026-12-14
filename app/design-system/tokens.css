@@ -16,6 +16,11 @@
   --night: #191d2c;
   --glow-day: rgb(209 187 138 / .13);
   --glow-night: rgb(112 136 214 / .16);
+  --glow-glass: rgb(182 216 203 / .08);
+  --glow-rose: rgb(214 140 150 / .08);
+  /* Vidrio opaco para marcas pequeñas (badges sin logo). */
+  --glass-blue: #7088d6;
+  --glass-rose: #d68c96;
 
   --font-display: Georgia, 'Times New Roman', serif;
   --font-body: Arial, Helvetica, sans-serif;

@@ -2,7 +2,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--canvas); color-scheme: dark; }
-body { margin: 0; background: var(--canvas); color: var(--ink); font: 16px/1.6 var(--font-body); }
+body { margin: 0; color: var(--ink); font: 16px/1.6 var(--font-body); }
 img { max-width: 100%; height: auto; }
 a { color: var(--action); }
 :is(a, button, input):focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
@@ -35,8 +35,27 @@ h1:focus { outline: 0; }
 /* Título de entrada → título del caso, hoja de lectura, ficha y marca del menú acompañan al vitral con el mismo ritmo. */
 ::view-transition-group(*.titulo), ::view-transition-group(papiro), ::view-transition-group(ficha), ::view-transition-group(nav-mark) { animation-duration: .55s; animation-timing-function: var(--ease-out); }
 
+/* Luz de vitral (SPEC-009 R1): manchas y un haz de bandas de color, como la luz que un vitral deja caer al sol.
+   Fija detrás del contenido; solo se animan transform y opacity, en ciclos largos y desfasados. El color de fondo vive en html. */
+.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ambient-glow { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; will-change: transform; }
+.ambient-glow--day { top: -25vmax; left: -20vmax; background: radial-gradient(closest-side, var(--glow-day), transparent); animation: luz-dia 53s ease-in-out infinite alternate; }
+.ambient-glow--night { right: -25vmax; bottom: -30vmax; background: radial-gradient(closest-side, var(--glow-night), transparent); animation: luz-noche 67s ease-in-out infinite alternate; }
+.ambient-beam {
+  position: absolute; top: -20vh; left: 18vw; width: 46vw; height: 150vh; transform-origin: 50% 0; will-change: transform, opacity;
+  /* Bandas casi nítidas, como los paños de un vitral proyectados en el suelo. */
+  background: linear-gradient(90deg, transparent 4%, var(--glow-day) 9% 25%, var(--glow-rose) 28% 44%, var(--glow-glass) 47% 63%, var(--glow-night) 66% 84%, transparent 92%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 85%); mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  animation: luz-haz 41s ease-in-out infinite alternate;
+}
+@keyframes luz-dia { to { transform: translate3d(28vw, 22vh, 0) scale(1.15); } }
+@keyframes luz-noche { to { transform: translate3d(-24vw, -18vh, 0) scale(.9); } }
+@keyframes luz-haz { from { transform: rotate(-14deg); opacity: .7; } to { transform: rotate(-4deg) translateX(8vw); opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  /* La luz queda en reposo, en su posición inicial. */
+  .ambient > * { animation: none !important; }
 }

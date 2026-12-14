@@ -59,6 +59,8 @@ const nav = [
     <ClientRouter />
   </head>
   <body>
+    {/* Luz de vitral (SPEC-009 R1, R2): decorativa y persistente entre páginas, para que su movimiento no se reinicie. */}
+    <div class="ambient" aria-hidden="true" transition:persist="ambient"><span class="ambient-glow ambient-glow--day"></span><span class="ambient-glow ambient-glow--night"></span><span class="ambient-beam"></span></div>
     <a class="skip" href="#contenido">Saltar al contenido</a>
     <header class="mast">
       <a class="brand" href={href()} aria-label={`${profile.name}, inicio`}>
@@ -114,6 +116,14 @@ const nav = [
     thumb.loading = 'eager'
     event.newDocument.querySelector<HTMLElement>('[data-vitral]')?.style.setProperty('view-transition-name', 'none')
     thumb.style.setProperty('view-transition-name', 'vitral')
+  })
+
+  // Luz de vitral (SPEC-009 R1): el router traslada el elemento persistente y el navegador reinicia sus animaciones.
+  // Un retraso negativo igual al tiempo transcurrido las deja donde iban, sin saltos al cambiar de página.
+  const lightStart = performance.now()
+  document.addEventListener('astro:after-swap', () => {
+    const elapsed = ((performance.now() - lightStart) / 1000).toFixed(2)
+    document.querySelectorAll<HTMLElement>('.ambient > *').forEach((light) => light.style.setProperty('animation-delay', `-${elapsed}s`))
   })
 
   // Destello: la luz atraviesa el vidrio cerca del puntero. Solo puntero fino y movimiento permitido.
