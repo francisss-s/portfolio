@@ -1,0 +1,82 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { Image } from 'astro:assets'
+import { vitralQuality, vitrales, type ArtName } from './vitrales'
+
+interface Props extends HTMLAttributes<'article'> {
+  href: string
+  /** Contexto en una línea: «Nombre · estado» o «Empresa · cargo». */
+  label: string
+  title: string
+  summary: string
+  stack: readonly string[]
+  /** Con vitral, la miniatura es el origen de la transición hacia el caso. */
+  art?: ArtName
+  /** Slug del caso: une el título y la miniatura con los del caso en las transiciones. */
+  caseSlug?: string
+  level: 2 | 3
+}
+
+const { href, label, title, summary, stack, art, caseSlug, level, ...attrs } = Astro.props
+const Heading = level === 2 ? 'h2' : 'h3'
+const thumb = art ? vitrales[art] : undefined
+// El ventanal (2:3) ocupa la misma altura que el rosetón, más angosto y centrado en su columna.
+const thumbSize = thumb?.form === 'ventanal' ? { width: 75, height: 112, widths: [75, 150], sizes: '(min-width: 541px) 75px, 48px' } : { width: 112, height: 112, widths: [112, 224], sizes: '(min-width: 541px) 112px, 72px' }
+---
+
+<article class:list={['entry', { 'entry--art': art }]} data-vitral-source={art ? '' : undefined} data-case={caseSlug} {...attrs}>
+  {thumb && (
+    <Image class:list={['entry-thumb', `entry-thumb--${thumb.form}`]} data-vitral-thumb src={thumb.src} alt="" quality={vitralQuality} width={thumbSize.width} height={thumbSize.height} widths={thumbSize.widths} sizes={thumbSize.sizes} loading="lazy" />
+  )}
+  <div class="entry-body">
+    <span class="entry-label">{label}</span>
+    <Heading class="entry-title" style={caseSlug ? `view-transition-name: titulo-${caseSlug}; view-transition-class: titulo` : undefined}><a href={href}>{title}</a></Heading>
+    <p class="entry-summary">{summary}</p>
+    {stack.length > 0 && <ul class="stack-list" aria-label="Tecnologías">{stack.map((tech) => <li>{tech}</li>)}</ul>}
+    <span class="entry-cta" aria-hidden="true">Leer el caso ↗</span>
+  </div>
+</article>
+
+<style>
+  .entry { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); padding: 28px 0; border-top: 1px solid var(--line); }
+  .entry--art { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .entry :global(.entry-thumb) {
+    width: 72px; height: 72px; object-fit: contain;
+    transition: filter var(--duration-quick) ease, transform var(--duration-fade) ease;
+  }
+  .entry :global(.entry-thumb--ventanal) { width: 48px; justify-self: center; }
+  .entry-label { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .entry-title { max-width: 30ch; margin: 10px 0; font: 23px/1.2 var(--font-display); }
+  .entry-title a { color: var(--ink); text-decoration: none; transition: color var(--duration-quick) ease; }
+  /* Toda la entrada es el área táctil del enlace del título. */
+  .entry-title a::after { content: ''; position: absolute; inset: 0; }
+  .entry-summary { max-width: 60ch; margin: 0; font-size: 15px; color: var(--muted-ink); }
+  .entry .stack-list { margin-top: 16px; }
+  .entry-cta { display: inline-block; margin-top: 16px; font-size: 14px; color: var(--action); }
+
+  .entry:hover .entry-title a, .entry:focus-within .entry-title a { color: var(--gold); }
+  .entry:hover .entry-cta { text-decoration: underline; text-underline-offset: 5px; }
+  .entry:is(:hover, :focus-within) :global(.entry-thumb) { filter: brightness(1.12) saturate(1.12); transform: rotate(-6deg) scale(1.04); }
+  /* Una ventana muy girada se ve caída: menos giro. */
+  .entry:is(:hover, :focus-within) :global(.entry-thumb--ventanal) { transform: rotate(-3deg) scale(1.04); }
+
+  @media (min-width: 541px) {
+    .entry { padding: 32px 0; }
+    .entry--art { grid-template-columns: 112px minmax(0, 1fr); gap: 28px; }
+    .entry :global(.entry-thumb) { width: 112px; height: 112px; }
+    .entry :global(.entry-thumb--ventanal) { width: 75px; }
+    .entry-title { font-size: 26px; }
+  }
+
+  /* Aparición al entrar en pantalla: solo con animaciones ligadas al scroll y movimiento permitido. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .entry { animation: entry-in linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+    }
+  }
+  @keyframes entry-in { from { opacity: 0; transform: translateY(24px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entry:is(:hover, :focus-within) :global(.entry-thumb) { transform: none; }
+  }
+</style>

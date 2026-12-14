@@ -1,0 +1,41 @@
+<!doctype html>
+<!--
+  Imagen para compartir (SPEC-007 R1): 1200 × 630, versionada en public/og-image.jpg.
+  Herramienta de autoría, no corre en el build. Regenerar si cambian el nombre, el rol, el stack o el rosetón:
+
+    "C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --disable-gpu --hide-scrollbars \
+      --window-size=1200,630 --virtual-time-budget=3000 --screenshot="og.png" "file:///<ruta>/scripts/og-image.html"
+    node -e "require('sharp')('og.png').jpeg({ quality: 86, mozjpeg: true }).toFile('public/og-image.jpg')"
+
+  JPEG y no PNG: la composición pesa ~120 KB en vez de ~670 KB.
+
+  Textos copiados de app/content/portfolio.ts (profile y home.claim). Colores de app/design-system/tokens.css.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    display: grid; grid-template-columns: 1fr 520px; align-items: center; gap: 24px; box-sizing: border-box; padding: 0 56px 0 72px;
+    color: #f3efe5; font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(60% 80% at 78% 50%, rgb(209 187 138 / .14), transparent 70%), #17191d;
+  }
+  .eyebrow { font-size: 15px; letter-spacing: .12em; white-space: nowrap; text-transform: uppercase; color: #d1bb8a; }
+  h1 { margin: 22px 0 26px; font: 104px/.95 Georgia, 'Times New Roman', serif; letter-spacing: -.035em; }
+  h1 em { font-weight: normal; color: #d1bb8a; }
+  p { margin: 0; max-width: 520px; font: 32px/1.25 Georgia, 'Times New Roman', serif; }
+  .rule { width: 72px; height: 2px; margin-top: 34px; background: #b6d8cb; }
+  img { width: 520px; height: 520px; object-fit: contain; }
+</style>
+</head>
+<body>
+  <div>
+    <span class="eyebrow">Full Stack Engineer · TypeScript · React · Python</span>
+    <h1>Francisco<br><em>Fuentes.</em></h1>
+    <p>Comprender el problema también es parte de construir.</p>
+    <div class="rule"></div>
+  </div>
+  <img src="../app/assets/vitrales/roseton-inicio.webp" alt="">
+</body>
+</html>

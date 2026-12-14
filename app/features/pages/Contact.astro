@@ -1,0 +1,19 @@
+---
+import Papyrus from '../../ui/Papyrus.astro'
+import ReadingLayout from '../../ui/ReadingLayout.astro'
+import { contactPage } from '../../content/pages'
+import { profile } from '../../content/portfolio'
+import { href } from '../../lib/href'
+---
+
+<ReadingLayout art="contacto" caption={{ title: 'Contacto', detail: 'Una conversación para empezar' }}>
+  <Papyrus back={{ href: href(), label: 'Inicio' }} label={contactPage.label}>
+    <h1>{contactPage.title[0]}<br />{contactPage.title[1]}</h1>
+    <p class="deck">{contactPage.deck}</p>
+    <div class="contact-channels">
+      <a href={profile.linkedin}><span>Conversación profesional</span><strong>LinkedIn <span aria-hidden="true">↗</span></strong></a>
+      <a href={profile.github}><span>Código y proyectos públicos</span><strong>GitHub <span aria-hidden="true">↗</span></strong></a>
+    </div>
+    <p class="contact-note">{contactPage.note}</p>
+  </Papyrus>
+</ReadingLayout>

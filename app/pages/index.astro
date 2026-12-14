@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Home from '../features/home/Home.astro'
+import { home } from '../content/portfolio'
+import { personJsonLd, serializeJsonLd } from '../content/structured-data'
+import { href } from '../lib/href'
+
+const homeUrl = new URL(href(), Astro.site ?? Astro.url).href
+---
+
+<BaseLayout title="Inicio" description={home.intro}>
+  <script slot="head" type="application/ld+json" set:html={serializeJsonLd(personJsonLd(homeUrl))} />
+  <Home />
+</BaseLayout>

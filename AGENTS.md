@@ -39,22 +39,17 @@ No implementes una especificación `Draft` salvo que el usuario pida explícitam
 
 ## Stack y convenciones del framework
 
-La aplicación usa **React Router en Framework Mode** con TypeScript estricto.
+La aplicación usa **Astro 7** con salida estática y TypeScript estricto (SPEC-003, migrada desde React Router el 2026-12-10). `srcDir` es `./app`.
 
-- Mantén la configuración de rutas en `app/routes.ts`.
-- Trata cada archivo referenciado desde `app/routes.ts` como un Route Module.
-- Usa los tipos generados de cada ruta, por ejemplo `Route.LoaderArgs`, `Route.ActionArgs`, `Route.ComponentProps` y `Route.MetaArgs`.
-- Usa `loader` para leer datos necesarios para renderizar una ruta.
-- Usa `action` para mutaciones provocadas por formularios o solicitudes de la ruta.
-- Usa `<Form>` para navegación o mutaciones con historial y `useFetcher` cuando la interacción no deba navegar.
-- Usa `<Link>` y `<NavLink>` para navegación interna. No reemplaces navegación semántica con `onClick` sobre elementos genéricos.
-- Usa `ErrorBoundary` en las fronteras donde exista una recuperación útil y un límite raíz para errores no controlados.
-- Modela estados pending, success, empty y error de forma explícita.
-- Usa parámetros de URL y search params para estado compartible, enlazable o dependiente de navegación.
-- No dupliques datos de `loader`, estados de navegación o revalidación en `useEffect` y estado local.
-- No incorpores React Query, Redux, Zustand u otra capa de estado por costumbre. Añádela solo cuando una especificación demuestre un problema que React Router y el estado local no resuelven.
-- Conserva mejora progresiva en formularios cuando sea razonable.
-- Prefiere prerenderizar contenido público y estable. Justifica SSR en tiempo de ejecución o una SPA completamente cliente en el plan correspondiente.
+- Las rutas son archivos en `app/pages/`. Mantén las páginas delgadas: metadatos (`BaseLayout` con `title` y `description`) y composición de features.
+- Rutas dinámicas con `getStaticPaths` tipado (`satisfies GetStaticPaths`) y props explícitas; todo se prerenderiza. Justifica SSR o un adaptador en un plan.
+- Enlaces internos con `href()` de `app/lib/href.ts` para respetar el `base` de GitHub Pages. Usa `<a>` semánticos; no navegues con `onClick` sobre elementos genéricos.
+- La navegación usa `<ClientRouter />` (View Transitions). El vitral principal lleva `transition:name="vitral"`; un solo elemento por página puede tener ese nombre.
+- JavaScript de cliente solo en `<script>` de Astro para interacción real (filtros, destello). Inicialízalo en `astro:page-load`, no al cargar el módulo, porque el router no vuelve a ejecutar scripts.
+- No agregues frameworks de UI (React, Vue, Svelte) ni islas hidratadas sin una especificación que lo justifique.
+- Imágenes con `astro:assets` (`<Image>`) desde `app/assets/`, con `widths`/`sizes` y `alt` explícito.
+- Contenido sin JavaScript debe seguir siendo legible y navegable; los controles que dependen de JS empiezan `hidden`.
+- Modela estados vacíos y de error de forma explícita (por ejemplo, filtro sin resultados y página 404).
 
 ## Arquitectura
 
@@ -65,20 +60,21 @@ La arquitectura limpia significa dependencias claras, no una cantidad fija de ca
 Las dependencias apuntan hacia el comportamiento estable:
 
 ```text
-routes -> features -> domain
+pages -> features -> domain
               ^          ^
               |          |
           adapters ------+
 
 ui y shared no conocen rutas concretas
-domain no importa React, React Router, DOM ni proveedores externos
+domain no importa Astro, DOM ni proveedores externos
 ```
 
 No crees una capa `domain`, un puerto o una interfaz si no existe lógica de negocio o una dependencia externa real que aislar. Para contenido estático, una estructura simple de ruta + feature + UI es preferible a simular arquitectura empresarial.
 
 ### Responsabilidades
 
-- `app/routes/`: módulos del framework. Declaran carga, mutaciones, metadatos, boundaries y componen features. Deben permanecer delgados.
+- `app/pages/`: rutas de Astro. Declaran metadatos y rutas estáticas y componen features. Deben permanecer delgadas.
+- `app/layouts/`: documento, cabecera, pie y scripts compartidos.
 - `app/features/`: comportamiento orientado a una capacidad del producto. Puede contener componentes, modelos de vista, hooks y pruebas propias.
 - `app/domain/`: reglas de negocio puras, solo cuando realmente existan. No depende del framework.
 - `app/adapters/`: integración con filesystem, CMS, correo, analítica u otros proveedores.
@@ -91,15 +87,14 @@ Mantén junto lo que cambia junto. Un componente usado por una sola feature vive
 
 Evita barrel files generales (`index.ts`) si ocultan dependencias o generan ciclos. Prefiere imports explícitos.
 
-## React y componentes
+## Componentes
 
-- Componentes funcionales y composición antes que herencia.
+- Componentes `.astro` con composición mediante props y slots.
 - Un componente debe tener una responsabilidad conceptual clara; no uses límites arbitrarios de líneas.
-- Mantén estado tan local como sea posible.
-- Calcula valores derivados durante render o con funciones puras; no los sincronices con efectos.
-- Usa efectos únicamente para sincronizar React con un sistema externo.
-- No memorices automáticamente con `useMemo` o `useCallback`; hazlo por identidad necesaria o evidencia de rendimiento.
-- Separa lógica no visual compleja en funciones puras o módulos de feature antes de crear hooks genéricos.
+- Calcula valores derivados en el frontmatter o con funciones puras.
+- Estilos con `<style>` de alcance local; usa `:global()` solo para hijos de otros componentes (por ejemplo `<Image>`).
+- Mantén el estado de cliente en el DOM (`aria-pressed`, `hidden`, `data-*`) y tan local como sea posible.
+- Separa lógica no visual compleja en funciones puras o módulos de feature.
 - Los props deben expresar intención. Evita componentes con muchas banderas booleanas; usa variantes explícitas o composición.
 - Los componentes interactivos deben funcionar con teclado y tecnología asistiva.
 - Todo control requiere nombre accesible, estado de foco visible y área táctil suficiente.
@@ -173,8 +168,8 @@ Evita barrel files generales (`index.ts`) si ocultan dependencias o generan cicl
 Prueba comportamiento, no detalles internos.
 
 - Funciones puras: pruebas unitarias.
-- Componentes: React Testing Library con consultas accesibles.
-- Rutas, loaders y actions: pruebas de integración de sus contratos.
+- Páginas y componentes: Container API de Astro (`app/test/render.ts`) y aserciones sobre el HTML con jsdom; axe-core con reglas WCAG A/AA.
+- Rutas: el workflow de despliegue valida que existan todas las páginas en `dist/`.
 - Flujos críticos: Playwright o la herramienta E2E ya configurada.
 - Accesibilidad: comprobación automatizada más revisión manual de teclado.
 - Corrección de bug: agrega primero una prueba que falle cuando sea razonable.
@@ -188,7 +183,19 @@ Prueba comportamiento, no detalles internos.
 - Usa scripts de `package.json` en vez de inventar comandos paralelos.
 - Antes de instalar una dependencia, comprueba si el repositorio ya resuelve el problema.
 - Las dependencias de producción requieren una razón registrada en el plan.
-- Cuando se cree el proyecto, documenta aquí los comandos reales de desarrollo, typecheck, lint, test, E2E y build. No dejes comandos supuestos como si estuvieran verificados.
+- Runtime: Node 26 (instalado con nvm) y pnpm 11.25.0. Comandos verificados el 2026-12-10:
+
+| Comando | Propósito |
+| --- | --- |
+| `pnpm run dev` | Servidor de desarrollo en `http://localhost:4321/` |
+| `pnpm run typecheck` | `astro check` (TypeScript y `.astro`) |
+| `pnpm run lint` | ESLint con `typescript-eslint` y `eslint-plugin-astro` |
+| `pnpm run test` | Vitest con la Container API de Astro |
+| `pnpm run build` | Sitio estático en `dist/`; `BASE_PATH=/portfolio` reproduce GitHub Pages |
+| `pnpm run preview` | Sirve `dist/` localmente |
+
+- En Git Bash, `BASE_PATH=/portfolio` se convierte en una ruta de Windows: usa `MSYS_NO_PATHCONV=1` o PowerShell.
+- No hay E2E configurado todavía.
 
 ## Política de cambios
 

@@ -1,0 +1,80 @@
+---
+import Papyrus from '../../ui/Papyrus.astro'
+import PageOpening from '../../ui/PageOpening.astro'
+import CaseFile from './CaseFile.astro'
+import ProcessFlow from './ProcessFlow.astro'
+import OutcomeSummary from './OutcomeSummary.astro'
+import { caseHref, siblingCases, type PortfolioCase } from '../../content/portfolio'
+import { href } from '../../lib/href'
+
+interface Props { item: PortfolioCase }
+const { item } = Astro.props
+const notes = ['Contexto', 'Decisiones', 'Alcance', 'Límites']
+const back = item.category === 'laboral' ? { href: href('trayectoria'), label: 'Trayectoria' } : { href: href('proyectos'), label: 'Proyectos' }
+const { previous, next } = siblingCases(item)
+const outcomes = item.sections.flatMap((section) => (section.outcome ? [section.outcome] : []))
+---
+
+{/* Caso (SPEC-006 R5): apertura con su ventanal, la hoja con el relato y la ficha a la vista. */}
+<PageOpening eyebrow={`${item.name} · ${item.label}`} art={item.art} caseSlug={item.slug} deck={item.subtitle}>
+  {item.question}
+</PageOpening>
+
+<div class="case-body">
+  <div class="case-file-slot"><CaseFile item={item} /></div>
+  <div class="case-sheet">
+    <Papyrus back={back} label={`${item.name} · ${item.label}`}>
+      {outcomes.length > 0 && <OutcomeSummary outcomes={outcomes} slug={item.slug} />}
+      {item.contributions && (
+        <section class="contributions" aria-labelledby={`aportes-${item.slug}`}>
+          <h2 id={`aportes-${item.slug}`}>Lo que hice</h2>
+          <ul>{item.contributions.map((contribution) => <li>{contribution}</li>)}</ul>
+        </section>
+      )}
+      <p class="pullquote">{item.decision}</p>
+      {item.sections.map((section, index) => (
+        <section class:list={['note-row', { 'note-row--flow': section.steps }]}>
+          <span class="margin-note">{String(index + 1).padStart(2, '0')} / {section.label ?? notes[index]}</span>
+          <div class="prose">
+            <h2>{section.title}</h2>
+            <p>{section.body}</p>
+          </div>
+          {section.steps && <ProcessFlow steps={section.steps} />}
+        </section>
+      ))}
+      <aside class="scope-note" aria-labelledby={`alcance-${item.slug}`}>
+        <h2 id={`alcance-${item.slug}`}>Alcance de este caso</h2>
+        <p>{item.limit}</p>
+      </aside>
+      {(previous || next) && (
+        <nav class="case-nav" aria-label={`Otros casos de ${back.label}`}>
+          {previous && (
+            <a class="case-nav-link" href={href(caseHref(previous))} rel="prev">
+              <span>← Anterior</span><strong>{previous.name}</strong>
+            </a>
+          )}
+          {next && (
+            <a class="case-nav-link case-nav-link--next" href={href(caseHref(next))} rel="next">
+              <span>Siguiente →</span><strong>{next.name}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+      <a slot="end" href={href('contacto')}>Conversemos <span aria-hidden="true">↗</span></a>
+    </Papyrus>
+  </div>
+</div>
+
+<style>
+  .case-body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'file' 'sheet'; }
+  .case-file-slot { grid-area: file; padding: 0 var(--gutter); }
+  .case-sheet { grid-area: sheet; min-width: 0; }
+  /* El flujo ocupa el ancho completo de la hoja, bajo la nota y el texto de su sección. */
+  .case-sheet :global(.note-row--flow > .flow) { grid-column: 1 / -1; }
+
+  @media (min-width: 1000px) {
+    .case-body { grid-template-columns: minmax(0, 1fr) var(--art-column); grid-template-areas: 'sheet file'; align-items: start; }
+    .case-file-slot { align-self: stretch; padding: 12px var(--gutter) 48px 32px; }
+    .case-sheet :global(.paper) { margin-top: 0; }
+  }
+</style>

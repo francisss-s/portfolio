@@ -1,0 +1,129 @@
+---
+import PageOpening from '../../ui/PageOpening.astro'
+import CaseCard from '../../ui/CaseCard.astro'
+import { caseHref, cases } from '../../content/portfolio'
+import { href } from '../../lib/href'
+
+const filters = [
+  { value: 'all', label: 'Todos' },
+  { value: 'personal', label: 'Personales' },
+  { value: 'colaborativo', label: 'En equipo' },
+  { value: 'laboral', label: 'Laborales' },
+] as const
+
+// Galería en dos luces (SPEC-006 R3): el trabajo primero, de día; lo propio y en equipo después, de noche.
+const groups = [
+  {
+    id: 'dia', light: 'dia', eyebrow: 'De día · Trabajo', title: 'Experiencia profesional',
+    deck: 'Lo que hice en las empresas donde trabajé, contado con su alcance real.',
+    items: cases.filter((item) => item.category === 'laboral'),
+  },
+  {
+    id: 'noche', light: 'noche', eyebrow: 'De noche · Propios y en equipo', title: 'Proyectos propios',
+    deck: 'Lo que construyo por mi cuenta o junto a otras personas, cada uno en su etapa.',
+    items: cases.filter((item) => item.category !== 'laboral'),
+  },
+] as const
+---
+
+<PageOpening eyebrow="Proyectos" art="proyectos" deck="No todos empezaron igual. Ni todos están en la misma etapa.">
+  {cases.length} proyectos.<br /><em>Cada uno en su etapa.</em>
+</PageOpening>
+
+<div class="gallery" data-project-index>
+  <div class="toolbar">
+    <div class="filterbar" role="group" aria-label="Filtrar proyectos por contexto" data-filters hidden>
+      {filters.map((filter) => (
+        <button type="button" data-filter={filter.value} aria-pressed={filter.value === 'all' ? 'true' : 'false'}>{filter.label}</button>
+      ))}
+    </div>
+    <p class="filter-count" aria-live="polite" data-filter-count>{cases.length} proyectos</p>
+  </div>
+
+  {groups.map((group) => (
+    <section class:list={['group', `group--${group.light}`]} aria-labelledby={`grupo-${group.id}`} data-group>
+      <header class="group-head">
+        <span class="eyebrow">{group.eyebrow}</span>
+        <h2 id={`grupo-${group.id}`}>{group.title}</h2>
+        <p>{group.deck}</p>
+      </header>
+      <div class="card-grid">
+        {group.items.map((item) => (
+          <CaseCard
+            level={3} href={href(caseHref(item))} art={item.art} caseSlug={item.slug} light={group.light}
+            label={`${item.name} · ${item.label}`} title={item.question} summary={item.subtitle} stack={item.stack}
+            data-project data-category={item.category}
+          />
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <p class="empty-state" data-empty hidden>No hay proyectos en este grupo. <button type="button" data-reset>Mostrar todos</button></p>
+</div>
+
+<script>
+  // Filtros de la galería. Se reinician en cada navegación del ClientRouter.
+  document.addEventListener('astro:page-load', () => {
+    const index = document.querySelector<HTMLElement>('[data-project-index]')
+    if (!index) return
+    const filterBar = index.querySelector<HTMLElement>('[data-filters]')
+    const count = index.querySelector<HTMLElement>('[data-filter-count]')
+    const empty = index.querySelector<HTMLElement>('[data-empty]')
+    if (!filterBar || !count || !empty) return
+    const buttons = [...filterBar.querySelectorAll<HTMLButtonElement>('[data-filter]')]
+    const groups = [...index.querySelectorAll<HTMLElement>('[data-group]')]
+    const entries = [...index.querySelectorAll<HTMLElement>('[data-project]')]
+
+    const applyFilter = (value: string) => {
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === value))
+      for (const entry of entries) entry.hidden = value !== 'all' && entry.dataset.category !== value
+      // Un grupo sin tarjetas visibles se oculta completo, con su encabezado.
+      for (const group of groups) group.hidden = ![...group.querySelectorAll<HTMLElement>('[data-project]')].some((entry) => !entry.hidden)
+      const visible = entries.filter((entry) => !entry.hidden).length
+      count.textContent = `${visible} ${visible === 1 ? 'proyecto' : 'proyectos'}`
+      empty.hidden = visible !== 0
+    }
+    filterBar.hidden = false
+    for (const button of buttons) button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'))
+    index.querySelector('[data-reset]')?.addEventListener('click', () => { applyFilter('all'); buttons[0]?.focus() })
+    applyFilter('all')
+  })
+</script>
+
+<style>
+  .gallery { padding: 0 var(--gutter) 56px; }
+  /* La barra reserva la altura de los filtros, que aparecen con JavaScript: la galería no se desplaza (SPEC-007 R6). */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; min-height: 53px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .filterbar { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .filterbar button, .empty-state button {
+    min-height: 44px; padding: 10px 0; font: 14px var(--font-body); color: var(--muted-ink); cursor: pointer;
+    background: transparent; border: 0; border-bottom: 1px solid transparent; transition: color var(--duration-quick) ease;
+  }
+  .filterbar button:hover { color: var(--ink); }
+  .filterbar button[aria-pressed='true'] { color: var(--action); border-color: var(--action); }
+  .filter-count { margin: 0; font-size: 12px; color: var(--muted-ink); }
+  .filter-count:empty { display: none; }
+
+  .group { margin-top: 48px; }
+  .group-head { display: grid; gap: 8px; max-width: 640px; margin-bottom: 28px; }
+  .group-head h2 { margin: 4px 0 0; font: 34px/1.1 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+  .group-head p { margin: 0; font-size: 15px; color: var(--muted-ink); }
+  /* La banda de noche se extiende hasta los bordes: se cambia de luz, no solo de título. */
+  .group--noche { margin-inline: calc(var(--gutter) * -1); padding: 48px var(--gutter) 56px; background: linear-gradient(var(--night), var(--canvas)); border-top: 1px solid var(--line); }
+  .group--noche .eyebrow { color: var(--action); }
+
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+  .empty-state { padding: 32px 0; color: var(--muted-ink); }
+
+  /* En móvil, filtros y conteo ocupan dos líneas. */
+  @media (max-width: 540px) {
+    .toolbar { min-height: 81px; }
+  }
+  @media (min-width: 541px) {
+    .group-head h2 { font-size: 42px; }
+  }
+  @media (min-width: 1000px) {
+    .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  }
+</style>

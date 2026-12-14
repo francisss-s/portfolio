@@ -1,0 +1,65 @@
+---
+import './paper.css'
+
+interface Props {
+  back?: { href: string; label: string }
+  label: string
+}
+const { back, label } = Astro.props
+---
+
+<article class="paper" style="view-transition-name: papiro">
+  <div class="papyrus-edge" aria-hidden="true"></div>
+  <div class="paper-top">
+    {back && <a href={back.href}>← {back.label}</a>}
+    <span>{label}</span>
+  </div>
+  <slot />
+  <div class="paper-end">
+    <span>Francisco Fuentes / Notas de trabajo</span>
+    <slot name="end" />
+  </div>
+</article>
+
+<style>
+  .paper {
+    /* Contenedor «hoja»: el flujo de pasos se dibuja según el ancho de la hoja, no de la pantalla. */
+    position: relative; isolation: isolate; max-width: 100%; container: hoja / inline-size;
+    margin: 32px 12px 32px 24px; padding: 44px 40px 36px; color: var(--paper-ink);
+  }
+  .paper::before {
+    content: ''; position: absolute; inset: 12px; z-index: -1; background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 6px, rgb(108 83 41 / .025) 6px 7px),
+      repeating-linear-gradient(90deg, transparent 0 27px, rgb(108 83 41 / .015) 27px 28px);
+  }
+  .papyrus-edge {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    border: 34px solid transparent;
+    border-image: url('../assets/papiro-bordes.webp') 26% / 34px stretch;
+  }
+  .paper :global(a) { color: var(--paper-accent); text-underline-offset: 4px; }
+  .paper :global(:is(a, button):focus-visible) { outline-color: var(--paper-accent); }
+  .paper :global(h1:focus-visible) { outline: 2px solid var(--paper-accent); outline-offset: 6px; }
+  .paper-top {
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+    padding-bottom: 20px; border-bottom: 1px solid var(--paper-line);
+  }
+  .paper-top a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+  .paper-top span { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--paper-accent); }
+  .paper-end {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--paper-line);
+    font-size: 11px; letter-spacing: .06em; color: var(--paper-accent);
+  }
+  .paper-end :global(a) { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
+
+  @media (min-width: 1000px) {
+    .paper { max-width: 900px; margin: 40px 0 48px var(--gutter); }
+  }
+  @media (max-width: 540px) {
+    .paper { margin: 24px 12px 24px 12px; padding: 36px 24px 32px; }
+    .paper::before { inset: 7px; }
+    .papyrus-edge { border-width: 20px; border-image-width: 20px; }
+  }
+</style>

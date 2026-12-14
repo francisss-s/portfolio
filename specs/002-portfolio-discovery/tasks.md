@@ -1,0 +1,63 @@
+# Tareas — exploración
+
+- [x] Construir primera versión completa solicitada el 2026-12-09: cinco secciones, diez casos, Fractura, vitrales pictóricos y papiro; sin modificar la aplicación.
+- [x] Verificar 16 vistas a 320/390/728 px, enlaces, foco programático, filtros, recuperación, historial simulado, cambios rápidos, control sin movimiento y fallback sin GSAP. Evidencia y límites en `figcraft/primera-version/README.md`.
+- [x] Vitral como ventana fija en índice/lectura, vista previa por relato, expansión desde miniatura, destello y sello móvil; revisado a 390/728/1440 px.
+- [x] Rehacer Inicio de la primera versión orientado a RR. HH. (ficha resumen, experiencia primero, redacción en positivo); revisado a 390/728/1440 px.
+- [ ] Ajustar esta primera versión con Francisco y material autorizado; comprobar teclado, lector de pantalla, movimiento reducido real e historial manual antes de implementación.
+
+- [x] Recoger perfil, oportunidades e influencias de Francisco (D-001 a D-003).
+- [x] Diagnosticar portada y casos con objetivos de reclutamiento y evidencia (D-004).
+- [x] Crear tres estructuras en grises, tres direcciones y tres móviles en FigCraft (D-005, D-006).
+- [x] Mostrar una muestra de lectura del caso Marcor.
+- [x] Registrar el rechazo de las composiciones por ser genéricas y el pedido de usar GSAP.
+- [x] Prototipar una escena original con tres momentos, selección manual, detención y alternativa sin movimiento.
+- [x] Comprobar carga de GSAP y controles mediante comprobaciones temporales en la previsualización, sin guardar pruebas de UI en el producto.
+- [x] Revisar la composición en 728, 390 y 320 px; corregir el recorte de la leyenda en el ancho menor.
+- [x] Actualizar el alcance: MARCOR pendiente al final; priorizar experiencia anterior y proyectos personales.
+- [x] Revisar repos candidatos y distinguir avances remotos de la aplicación local de Lumoria.
+- [x] Registrar el contexto colaborativo, aporte y pausa de FichaNet con texto aceptado por Francisco.
+- [x] Registrar necesidad de metodología y formatos de estudio de Lumoria, su evolución desde flashcards y la motivación de una base local reutilizable.
+- [x] Registrar el origen personal de Flix Finder, el propósito del histórico y la obtención de datos como desafío confirmado.
+- [x] Registrar para Nava-yt la intención de reducir dependencia de Chromium y consumo de recursos, junto con el aprendizaje de Rust; conservar esos resultados como objetivos pendientes de validar.
+- [x] Registrar para Balanceo la intención de integrar finanzas personales, de pareja y familiares conservando objetivos individuales y una visión mensual conjunta.
+- [x] Registrar para crocheSer la evolución desde patrones realizables para la pareja de Francisco hacia almacenamiento, presentación, compartición y exploración de tiers como visión de producto.
+- [x] Recoger el origen de los proyectos personales principales y preparar una selección editorial inicial.
+- [x] Preparar textos breves con contexto y estado para los proyectos candidatos.
+- [ ] Verificar demos, funcionalidades actuales y detalles técnicos pendientes antes de cerrar los casos.
+- [ ] Elegir y refinar la dirección con Francisco (D-007).
+- [x] Prototipar Lumoria con Ámbar y hoja editorial, GSAP, abrir/volver, foco restaurado, movimiento reducido y lectura sin dependencia de GSAP.
+- [x] Revisar el boceto de papel a 320/728 px, cambios rápidos y fallback sin GSAP a 390 px; registrar accesibilidad manual pendiente.
+- [ ] Revisar con Francisco la combinación vitral/papel antes de extenderla a otras secciones.
+- [x] Reemplazar el borde geométrico de lectura por textura original de papiro; conservar copia anterior, verificar alfa y revisar 320/728 px, foco y regreso.
+- [x] Refinar bordes del capítulo y hoja con marco doble, esquinas originales y nodos; revisar 320/728 px y conservación de foco/interacción.
+- [x] Catalogar los 93 archivos existentes de diseño sin borrar ni mover originales; distinguir elección, candidatos, reserva, referencia y rechazos.
+- [x] Crear índice central, documento de curaduría y tablero visual con filtros; consolidar DESIGN.md y retirar candidatos ficticios de la selección editorial.
+- [ ] Probar el montaje pictórico propuesto con contenido y evidencia reales, antes de aprobar el diseño definitivo.
+- [x] Investigar referencias primarias de layouts, atribuir imágenes de estudio y proponer composiciones de Inicio/Proyectos/Caso con arte propio y contenido confirmado.
+- [x] Revisar esquemas a 320/728 px y comprobar selección, foco programático y ausencia de overflow; corregir cabecera móvil del caso.
+- [ ] Elegir y refinar el montaje de layouts con Francisco, incorporar capturas reales autorizadas y validar accesibilidad manual antes de implementación.
+- [x] Explorar Tinta cálida, Verde profundo y Marfil sobre los layouts, con comparación del azul anterior, contraste calculado y revisión de las doce combinaciones a 320 px.
+- [ ] Seleccionar con Francisco paleta final y validar contraste/foco/estados en la implementación real antes de cambiar tokens de producción.
+- [x] Explorar una variante pictórica y simbólica del personaje/Piscis a partir de la nueva referencia de Francisco, comparar con el original y mostrar prueba de portada separada a 320/728 px.
+- [ ] Decidir con Francisco si se conserva el vidrio actual o se desarrolla la variante pictórica; no extender automáticamente a otros vitrales.
+- [x] Crear cuatro opciones nuevas con poses y paletas distintas, conservar PNG/prompts y comprobar comparación a 320/728 px.
+- [ ] Elegir pose y paleta con Francisco y ajustar los detalles del Piscis original antes de cerrar el arte definitivo.
+- [x] Crear propuesta de monograma FF vectorial con variantes monocromas, sello y versión simplificada; mostrar aplicaciones a 320/728 px.
+- [x] Seleccionar Fractura con Francisco; conservar las cuatro propuestas originales.
+- [x] Preparar PNG transparente, export de cabecera y silueta SVG simplificada; integrar en la maqueta y comprobar alfa, responsive y navegación programática.
+- [ ] Verificar marca y favicon en la implementación real, incluida revisión manual de accesibilidad.
+- [x] Registrar rechazo de entrelazados y preferencia por el conjunto; crear cuatro estudios artísticos raster con una o dos F, prompts y comparación responsive.
+- [x] Refinar Travesía, preferida por Francisco, en cuatro propuestas de F entrelazadas con SVG originales y comparación responsive.
+- [x] Ofrecer tres alternativas FF originales con mayor relación con luz, viaje y vitral; verificar comparación a 320/728 px y conservar SVG editables.
+- [x] Crear exploración posterior inspirada en la atmósfera de Kingdom Hearts: vitral vectorial original, noche/claro/móvil y muestra de lectura de Lumoria en FigCraft.
+- [x] Crear prototipo separado con GSAP para selección de proyectos, cambio de motivo y paleta, y alternativa sin movimiento; excluir MARCOR.
+- [x] Revisar 728 y 320 px y comprobar controles mediante llamadas programáticas; comprobar cambios rápidos con GSAP a 390 px y contraste de las combinaciones base. La revisión manual completa de teclado y movimiento reducido del sistema sigue pendiente.
+- [x] Explorar personaje original, vitrales de fondo y cambio de motivos en prototipo separado; registrar Astro como destino solicitado.
+- [x] Crear cinco vitrales nuevos de la misma familia para Proyectos, Trayectoria, Lumoria, Flix Finder y Contacto, conservando el de Piscis para Inicio.
+- [x] Refinar prototipo estático con lectura profesional, navegación de sección, fundidos GSAP, deriva de escritorio y selector de los seis motivos.
+- [x] Verificar 320/390/728 px, foco programático, estado seleccionado único, alternativa sin movimiento, cambios rápidos y fallback sin GSAP. Teclado manual y rutas Astro siguen pendientes.
+- [x] Generar una primera versión de vitral basada en fotografías autorizadas por Francisco, conservando versiones previas y registrando prompt e influencias confirmadas.
+- [x] Registrar que Francisco prioriza pintura y vidrio sobre parecido literal, y que le gustó la nueva familia pictórica; adopción por sección pendiente.
+- [ ] Actualizar el diseño definitivo y especificar/planificar la migración a Astro con View Transitions y GSAP.
+- [ ] Validar teclado manual, preferencia real de movimiento reducido y accesibilidad en la implementación final.

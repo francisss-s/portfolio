@@ -1,0 +1,39 @@
+---
+import type { PortfolioCase } from '../../content/portfolio'
+import { href } from '../../lib/href'
+
+interface Props { item: PortfolioCase }
+const { item } = Astro.props
+---
+
+{/* Ficha del caso (SPEC-006 R5): lo que RRHH busca primero, a la vista mientras se lee.
+     Con nombre de transición propio, se queda en su lugar al pasar de un caso a otro (SPEC-007 R7). */}
+<aside class="case-file" aria-labelledby={`ficha-${item.slug}`} style="view-transition-name: ficha">
+  <h2 id={`ficha-${item.slug}`}>Ficha</h2>
+  <dl class="meta">
+    <div><dt>Mi participación</dt><dd>{item.role}</dd></div>
+    {item.period && <div><dt>Período</dt><dd>{item.period}</dd></div>}
+    <div><dt>Estado</dt><dd>{item.label}</dd></div>
+    {item.stack.length > 0 && <div><dt>Base técnica</dt><dd>{item.stack.join(' · ')}</dd></div>}
+  </dl>
+  <a class="text-link" href={href('contacto')}>Conversemos sobre este caso <span aria-hidden="true">↗</span></a>
+</aside>
+
+<style>
+  .case-file {
+    --cut: 16px;
+    padding: 24px; background: radial-gradient(100% 50% at 50% 0%, var(--glow-day), transparent 80%), var(--surface);
+    border-top: 2px solid var(--gold);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  }
+  .case-file h2 { margin: 0 0 16px; font-size: 12px; font-weight: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 24px; margin: 0 0 12px; }
+  .meta div { min-width: 0; }
+  .meta dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-ink); }
+  .meta dd { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink); }
+
+  @media (min-width: 1000px) {
+    .case-file { position: sticky; top: calc(var(--mast-height) + 32px); }
+    .meta { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

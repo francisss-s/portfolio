@@ -1,7 +1,7 @@
 # DESIGN.md - Portafolio de Francisco Fuentes
 
 > Estado: dirección de diseño aprobada para exploración visual  
-> Versión: 0.2  
+> Versión: 0.3 — decisiones consolidadas, montaje pendiente
 > Idioma del documento: español  
 > Alcance: identidad, experiencia, contenido y criterios de implementación
 
@@ -43,13 +43,24 @@ Una lista extensa de tecnologías nunca sustituye esta evidencia.
 
 ## 3. Concepto creativo
 
+### Decisiones consolidadas — 2026-12-08
+
+- **Elegido:** Fractura como marca; detalle pictórico para tamaños amplios y silueta derivada pendiente de validar a 16 px.
+- **Familia que gustó:** cuatro poses pictóricas (Jade, Carmesí, Ámbar e Índigo), con vidrio pintado, texturas mates y siluetas claras. Su montaje y asignación por sección siguen siendo propuestas.
+- **Referencia conservada:** vidrio anterior y Piscis v3, especialmente para corregir constelación y marco. No mezclar indiscriminadamente grados de detalle distintos.
+- **Fuera de la dirección actual:** entrelazados rechazados, retrato demasiado literal y primeras composiciones consideradas genéricas. Conservar archivos como historial.
+- **Pendiente:** tipografía final, composición texto/arte, recortes móviles, escenas auxiliares y sistema de transiciones en rutas reales.
+- **Contenido:** priorizar decisiones y evidencia; MARCOR queda diferido. Los vitrales no sustituyen capturas del producto.
+
+La curaduría completa y el estado de cada archivo están en `figcraft/curaduria/seleccion-visual.md` e `inventario.json`. Las decisiones elegidas prevalecen sobre propuestas antiguas de este documento; una recomendación de curaduría no equivale a aprobación de implementación.
+
 ### Nombre interno: Constelación de Sistemas
 
 La metáfora central es:
 
 > Cada sistema es un mundo con reglas propias. La ingeniería consiste en entender esas reglas, construir una solución y conectarla con el resto.
 
-El visitante explora un mapa abstracto formado por nodos, trayectorias, órbitas y emblemas. Cada proyecto es un destino con identidad propia; la trayectoria profesional es el camino que conecta esos destinos; las tecnologías son herramientas adquiridas durante el recorrido.
+El recorrido conecta contextos mediante escenas simbólicas, vitrales y emblemas originales. Cada proyecto puede tener identidad propia y la trayectoria profesional conecta esos contextos. El mapa de nodos fue una exploración inicial, no un requisito de navegación. La información siempre se ofrece con enlaces y lectura convencional.
 
 La inspiración emocional viene de Kingdom Hearts: viaje, conexión, luz y oscuridad, mundos distintos y vitrales simbólicos. La enseñanza de Persona se aplica al proceso: interfaz, tipografía, composición y movimiento deben obedecer un concepto común. No se copiará la apariencia de ninguna franquicia.
 
@@ -182,8 +193,8 @@ GitHub  LinkedIn  CV
 #### Composición
 
 - El bloque de identidad ocupa la zona izquierda o central dominante.
-- Un mapa celeste abstracto ocupa la segunda zona y contiene los proyectos destacados como nodos.
-- Un nodo activo muestra nombre, problema y stack principal sin exigir interacción.
+- Un vitral acompaña la identidad con una zona libre para apreciar la composición; evitar ocultarlo casi por completo detrás de párrafos.
+- La propuesta de usar Jade en Inicio se validará en el siguiente montaje; el vitral no es un selector obligatorio de proyectos.
 - El primer CTA lleva a evidencia, no a una sección biográfica.
 - La altura inicial puede aproximarse a una pantalla, pero nunca debe ocultar el comienzo de los proyectos.
 
@@ -331,6 +342,8 @@ Explicar límites actuales, deuda consciente y siguiente iteración. Esta secci�
 
 ### 9.1 Paleta base
 
+Exploración solicitada (2026-12-08): Tinta cálida, Verde profundo y Marfil, comparadas con el azul actual en `figcraft/referencias/layouts/comparar-paletas.html`. Son candidatas de interfaz, no nuevos tokens de producción aprobados. Los colores y ratios calculados están en `paletas.md`. Las imágenes se conservan; no se recolorean para forzar la comparación. Paleta final pendiente de Francisco.
+
 | Token | Valor inicial | Uso |
 | --- | --- | --- |
 | `--canvas` | `#050B14` | Fondo principal |
@@ -348,14 +361,13 @@ El dorado no es el color principal ni un sustituto del brillo. Se reserva para h
 
 ### 9.2 Colores por proyecto
 
-| Proyecto candidato | Acento | Motivo visual | Estado inicial |
-| --- | --- | --- | --- |
-| RouteFlow | Azul celeste | rutas y constelaciones | Planificado |
-| DocMind | Violeta mineral | documentos, capas y refracción | Planificado |
-| JobTrack | Ámbar | caminos, estados y conexiones | Planificado |
-| MoneyMap | Verde jade | órbitas, flujos y agrupaciones | Planificado |
+| Candidato real | Motivo propuesto | Situación |
+| --- | --- | --- |
+| Lumoria | Ámbar / lectura | En desarrollo local; asignación visual propuesta |
+| Flix Finder | Rutas de viaje | Comparador e histórico en código revisado; operación/demo por verificar |
+| Experiencia CyD | Documento y capas | Caso backend/cloud, material compartible pendiente |
 
-Los nombres y estados son provisionales. Ninguno se publicará como trabajo terminado sin evidencia.
+Los antiguos nombres ficticios de exploración se retiran de la selección editorial. Las paletas de los vitrales no cambian automáticamente los tokens de interfaz ni el estado profesional de los proyectos. El catálogo de proyectos reales y sus límites está en SPEC-002.
 
 ### 9.3 Tipografía
 
@@ -388,6 +400,8 @@ Reglas:
 
 ### 9.5 Emblema personal
 
+Dirección seleccionada por Francisco: **Fractura**, una F de vidrio pintado con paisaje interior, arco y fragmentos. Preparación autorizada el 2026-12-08: versión transparente e integración en la maqueta; una silueta monocroma simplificada para tamaños pequeños. Las otras tres exploraciones artísticas se conservan. La ilustración detallada no se reduce directamente a 16 px: se usa la variante simplificada. Su adopción en la aplicación y favicon requiere la implementación correspondiente.
+
 Se diseñará un símbolo original que combine:
 
 - una `F` abstraída;
@@ -413,9 +427,15 @@ Se permiten iconos de terceros para redes sociales o acciones universales, pero 
 
 ### 9.7 Elemento tipo vitral
 
-La página de perfil puede incluir una composición circular original que reúna formación, tecnologías principales, experiencia y proyectos. No será un retrato ni una copia de una Station of Awakening. Debe poder reconstruirse como SVG semántico o como imagen acompañada por contenido textual equivalente.
+La página de perfil puede incluir una composición circular original que reúna formación, tecnologías principales, experiencia y proyectos. Francisco autorizó explorar un personaje ilustrado basado en las fotos que proporcionó (2026-12-06), conservando el lenguaje de vitral que le gustó. Puede representar sus rasgos sin reproducir personajes ni composiciones de una Station of Awakening. Debe poder reconstruirse como SVG semántico o como imagen acompañada por contenido textual equivalente. Las fotografías son referencias de trabajo, no material autorizado para publicación.
 
 ## 10. Movimiento e interacción
+
+Revisión del papel solicitada por Francisco: explorar borde material tipo papiro en lugar del marco geométrico. Fibras, contorno irregular y pliegues suaves con centro limpio; la hoja sigue siendo contenido HTML, no texto incrustado en una imagen. El asset decorativo no captura interacción ni sustituye el foco visible. La versión geométrica se conserva como antecedente.
+
+Exploración vitral + papel (boceto autorizado, no diseño final): el vitral abre el contexto y una hoja editorial marfil contiene el relato. Textura mínima, márgenes y notas laterales; sin rollos, bordes quemados o sellos. Probar desplazamiento del vitral y entrada breve de la hoja con contenido disponible inmediatamente. Movimiento reducido elimina las transformaciones. La asignación a Lumoria y Tinta cálida son decisiones de la prueba, pendientes de selección definitiva.
+
+Exploración de familia (2026-12-07): conservar el personaje pintado con Piscis como referencia de material. Probar taller para Proyectos, camino por etapas para Trayectoria, biblioteca para Lumoria, rutas para Flix Finder y encuentro para Contacto. Son escenas metafóricas, no capturas de producto. Compartir marco, escala y paleta; cambiar el interior. La selección final de estos motivos queda pendiente. En el prototipo se usa fundido de 650 ms y deriva corta en escritorio; móvil sin parallax y movimiento reducido con cambio inmediato. El texto no se anima ni espera al fondo. No se aprueba con esto una migración ni publicación.
 
 ### Vocabulario
 
@@ -503,6 +523,8 @@ El MVP será en español porque el objetivo inmediato es el mercado chileno. La 
 - No sacrificar lectura o rendimiento por conservar una idea visual.
 
 ## 14. Dirección técnica recomendada
+
+> Actualización de exploración (2026-12-06): Francisco eligió Astro como destino para la próxima implementación y pidió explorar View Transitions con GSAP. La base React Router descrita abajo corresponde a la aplicación actual; no es una restricción para la futura migración. La arquitectura Astro, sus dependencias y verificación requieren una especificación y plan propios antes de modificar la aplicación.
 
 ### Base
 
@@ -656,8 +678,9 @@ El resultado correcto no debe decir “esto parece Kingdom Hearts”. Debe provo
 ## 19. Decisiones abiertas
 
 - Nombre público del concepto; `Constelación de Sistemas` es interno.
-- Forma final del emblema personal.
-- Composición de la home entre tres propuestas iniciales.
+- Fidelidad de la silueta pequeña de Fractura y uso como favicon; la dirección principal del logo ya está elegida.
+- Montaje de la familia pictórica con contenido real; las tres propuestas iniciales se conservan solo como historial.
+- Elección tipográfica definitiva: probar títulos editoriales serif con sans de lectura frente a la propuesta Sora anterior, sin asumir una selección final por el uso de Georgia en las maquetas.
 - Proyecto real que funcionará como primer caso de estudio.
 - Uso o no de una fotografía personal dentro de la página de perfil.
 - Grado exacto de interacción del mapa en móvil.

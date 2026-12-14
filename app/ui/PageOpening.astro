@@ -1,0 +1,50 @@
+---
+import Vitral from './Vitral.astro'
+import type { ArtName } from './vitrales'
+
+interface Props {
+  eyebrow: string
+  deck?: string
+  art: ArtName
+  /** Slug del caso: el ventanal y el título se unen a la miniatura y al título de las listas en la transición. */
+  caseSlug?: string
+}
+const { eyebrow, deck, art, caseSlug } = Astro.props
+const titleStyle = caseSlug ? `view-transition-name: titulo-${caseSlug}; view-transition-class: titulo` : undefined
+---
+
+{/* Apertura de capítulo (SPEC-006 R1): título y bajada a un lado, la ventana de la página al otro. */}
+<header class="opening">
+  <div class="opening-head">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 style={titleStyle}><slot /></h1>
+    {deck && <p class="opening-deck">{deck}</p>}
+    <slot name="after" />
+  </div>
+  <div class="opening-art"><Vitral art={art} variant="opening" caseSlug={caseSlug} /></div>
+</header>
+
+<style>
+  .opening {
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'art' 'head';
+    gap: 24px; padding: 32px var(--gutter) 40px;
+  }
+  .opening-head { grid-area: head; min-width: 0; }
+  .opening-art { grid-area: art; }
+  .opening h1 { max-width: 18ch; margin: 18px 0 0; font: 40px/1.06 var(--font-display); letter-spacing: -.025em; color: var(--ink); text-wrap: balance; }
+  .opening h1 :global(em) { font-weight: normal; color: var(--gold); }
+  .opening-deck { max-width: 58ch; margin: 20px 0 0; font-size: 16px; line-height: 1.65; color: var(--muted-ink); }
+
+  @media (min-width: 541px) {
+    .opening { padding-top: 48px; }
+    .opening h1 { font-size: 52px; }
+  }
+  @media (min-width: 1000px) {
+    .opening {
+      grid-template-columns: minmax(0, 1fr) var(--art-column); grid-template-areas: 'head art';
+      align-items: end; gap: 48px; padding: 48px var(--gutter) 56px;
+    }
+    .opening h1 { max-width: 24ch; font-size: 60px; }
+    .opening-art { align-self: center; }
+  }
+</style>

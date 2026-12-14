@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import CaseArticle from '../../features/case/CaseArticle.astro'
+import { cases, type PortfolioCase } from '../../content/portfolio'
+
+export const getStaticPaths = (() =>
+  cases.filter((item) => item.category !== 'laboral').map((item) => ({ params: { slug: item.slug }, props: { item } }))) satisfies GetStaticPaths
+
+interface Props { item: PortfolioCase }
+const { item } = Astro.props
+---
+
+<BaseLayout title={item.name} description={`${item.name}: ${item.subtitle}`}>
+  <CaseArticle item={item} />
+</BaseLayout>

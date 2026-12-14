@@ -1,0 +1,71 @@
+---
+import { caseHref } from '../../content/portfolio'
+import { casesUsing, stackLayers } from '../../content/stack'
+import { href } from '../../lib/href'
+
+const layers = stackLayers.map((layer, index) => ({
+  ...layer,
+  id: `capa-${index + 1}`,
+  rows: layer.techs.map((tech) => ({ tech, uses: casesUsing(tech) })),
+}))
+---
+
+{/* Herramientas por capa (SPEC-006 R9): cada una con los casos donde la usé, el trabajo primero. */}
+<section class="layers" aria-labelledby="heading-capas">
+  <header class="layers-head">
+    <span class="eyebrow">Herramientas</span>
+    <h2 id="heading-capas">Por capa, con<br /><em>dónde las usé.</em></h2>
+    <p>Cada herramienta enlaza a los casos donde aparece. <span class="legend"><span class="work-mark" aria-hidden="true"></span> marca un caso de trabajo.</span></p>
+  </header>
+  <div class="layer-grid">
+    {layers.map((layer) => (
+      <section class="layer" aria-labelledby={layer.id}>
+        <h3 id={layer.id}>{layer.name}</h3>
+        <dl>
+          {layer.rows.map((row) => (
+            <div>
+              <dt>{row.tech}</dt>
+              <dd>
+                {row.uses.map((item) => (
+                  <a class:list={{ work: item.category === 'laboral' }} href={href(caseHref(item))}>
+                    {item.category === 'laboral' && <span class="work-mark" aria-hidden="true"></span>}
+                    {item.name}
+                    {item.category === 'laboral' && <span class="visually-hidden"> (trabajo)</span>}
+                  </a>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+</section>
+
+<style>
+  .layers { padding: 56px var(--gutter); background: var(--surface); border-block: 1px solid var(--line); }
+  .layers-head { max-width: 640px; margin-bottom: 36px; }
+  .layers-head h2 { margin: 16px 0 12px; font: 34px/1.08 var(--font-display); letter-spacing: -.02em; color: var(--ink); }
+  .layers-head h2 em { font-weight: normal; color: var(--gold); }
+  .layers-head p { margin: 0; font-size: 15px; color: var(--muted-ink); }
+  .legend { white-space: nowrap; }
+
+  .layer-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 32px 40px; }
+  .layer h3 { margin: 0 0 8px; padding-bottom: 10px; font-size: 12px; font-weight: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid var(--gold); }
+  .layer dl { margin: 0; }
+  .layer dl > div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .layer dt { font: 19px/1.3 var(--font-display); color: var(--ink); }
+  .layer dd { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 2px 0 0; }
+  .layer dd a { display: inline-flex; gap: 6px; align-items: center; min-height: 32px; font-size: 13px; color: var(--muted-ink); text-underline-offset: 4px; }
+  .layer dd a.work { color: var(--action); }
+  .layer dd a:hover { color: var(--ink); }
+  .work-mark { display: inline-block; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+
+  @media (min-width: 541px) {
+    .layers { padding-block: 72px; }
+    .layers-head h2 { font-size: 44px; }
+  }
+  @media (min-width: 1000px) {
+    .layer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

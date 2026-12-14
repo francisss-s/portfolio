@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets'
+import { vitralQuality, vitrales, type ArtName } from './vitrales'
+
+interface Props {
+  art: ArtName
+  /** cover: portada de Inicio · opening: apertura de capítulo · reading: ventana fija de Contacto y 404 (sello en móvil) */
+  variant: 'cover' | 'opening' | 'reading'
+  caption?: { title: string; detail: string }
+  caseSlug?: string
+}
+
+const { art, variant, caption, caseSlug } = Astro.props
+// El vitral está a la vista al abrir la página: carga inmediata (prioritaria en la portada, que es la LCP).
+// sizes por variante: el sello móvil mide 72–80 px y no debe descargar la versión de 640 px.
+const sizes = {
+  cover: '(min-width: 1000px) 620px, 90vw',
+  opening: '(min-width: 1000px) 220px, 96px',
+  reading: '(min-width: 1000px) 440px, 80px',
+}[variant]
+const form = vitrales[art].form
+---
+
+<div class:list={['vitral', `vitral--${variant}`, `vitral--${form}`]} data-vitral data-default-art={art} data-case={caseSlug} transition:name="vitral" aria-hidden="true">
+  <div class="vitral-glass">
+    <Image class:list={['art', 'active', `art--${form}`]} data-art={art} src={vitrales[art].src} alt="" quality={vitralQuality} widths={[192, 440, 640]} sizes={sizes} loading="eager" fetchpriority={variant === 'cover' ? 'high' : 'auto'} />
+  </div>
+  {caption && (
+    <p class="art-caption">
+      <span>{caption.title}</span>
+      <small>{caption.detail}</small>
+    </p>
+  )}
+</div>
+
+<style>
+  .vitral { position: relative; width: 100%; pointer-events: none; }
+  .vitral-glass { position: relative; aspect-ratio: 1; }
+  .vitral-glass :global(.art) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .95; }
+  .vitral--ventanal .vitral-glass { aspect-ratio: 2 / 3; }
+  /* Destello: la posición la actualiza el script del layout solo con puntero fino y movimiento permitido. */
+  .vitral-glass::after {
+    content: ''; position: absolute; inset: 1.5%; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 35%), rgb(255 236 196 / .6), rgb(255 236 196 / 0) 42%);
+    mix-blend-mode: soft-light; opacity: var(--glow, 0); transition: opacity .4s ease;
+  }
+  /* Arco arriba y recto abajo: el destello no sale del ventanal. */
+  .vitral--ventanal .vitral-glass::after { inset: 1.5% 2%; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
+  .art-caption {
+    display: none; margin: 20px 0 0; text-align: center;
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold);
+  }
+  .art-caption small { display: block; margin-top: 6px; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--muted-ink); }
+
+  .vitral--cover { max-width: 620px; margin-inline: auto; }
+
+  /* Apertura de capítulo: ventana de acompañamiento, nunca más alta que el título que la acompaña en un laptop. */
+  .vitral--opening { width: 96px; }
+  @media (min-width: 541px) { .vitral--opening { width: 128px; } }
+  @media (min-width: 1000px) { .vitral--opening { width: 220px; margin-inline: auto; } }
+
+  .vitral--reading { width: 112px; margin: 28px auto 0; }
+  .vitral--reading.vitral--ventanal { width: 80px; }
+  @media (max-width: 540px) {
+    .vitral--reading { width: 96px; margin-top: 24px; }
+    .vitral--reading.vitral--ventanal { width: 72px; }
+  }
+  @media (min-width: 1000px) {
+    .vitral--reading { position: sticky; top: calc(var(--mast-height) + 40px); margin-top: 48px; }
+    .vitral--reading .art-caption { display: block; }
+    /* El ventanal es alto: su altura no supera la pantalla para que el sticky lo mantenga entero a la vista. */
+    .vitral--reading.vitral--ventanal { width: min(calc(100% - 64px), 440px, calc((100svh - var(--mast-height) - 160px) * 2 / 3)); }
+  }
+</style>

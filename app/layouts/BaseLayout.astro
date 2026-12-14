@@ -1,0 +1,183 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import { Image } from 'astro:assets'
+import '../design-system/global.css'
+import logo from '../assets/marca/fractura-192.png'
+import { profile } from '../content/portfolio'
+import { href, isCurrentSection } from '../lib/href'
+
+interface Props {
+  title: string
+  description: string
+  /** La 404 no se indexa (SPEC-007 R4). */
+  indexing?: 'index' | 'noindex'
+}
+
+const { title, description, indexing = 'index' } = Astro.props
+const pageTitle = title === 'Inicio' ? `${profile.name} · ${profile.role}` : `${title} · ${profile.name}`
+const origin = Astro.site ?? Astro.url
+const canonical = new URL(Astro.url.pathname, origin)
+// Vista previa al compartir (SPEC-007 R1): composición de scripts/og-image.html, 1200 × 630.
+const shareImage = new URL(href('og-image.jpg'), origin)
+const shareImageAlt = `${profile.name}, ${profile.role}, junto a su vitral de Inicio.`
+const nav = [
+  { label: 'Inicio', section: '' },
+  { label: 'Proyectos', section: 'proyectos' },
+  { label: 'Trayectoria', section: 'trayectoria' },
+  { label: 'Perfil', section: 'perfil' },
+  { label: 'Contacto', section: 'contacto' },
+] as const
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {indexing === 'noindex' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={href('favicon.svg')} />
+    <link rel="sitemap" type="application/xml" href={href('sitemap.xml')} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
+    <meta name="theme-color" content="#17191d" />
+    <slot name="head" />
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="mast">
+      <a class="brand" href={href()} aria-label={`${profile.name}, inicio`}>
+        <Image src={logo} width={44} height={44} alt="" loading="eager" />
+        <span>Francisco<br />Fuentes</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        {nav.map(({ label, section }) => {
+          const current = isCurrentSection(Astro.url.pathname, section)
+          return (
+            <a href={href(section)} aria-current={current ? 'page' : undefined}>
+              {label}
+              {current && <span class="nav-mark" aria-hidden="true"></span>}
+            </a>
+          )
+        })}
+      </nav>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="footer">
+      <span>{profile.name} / {profile.role}</span>
+      <div class="footer-links">
+        <a href={profile.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script>
+  // Desde una miniatura de Inicio, la miniatura toma el nombre de transición del vitral para crecer hasta el caso.
+  // Antes, se limpia el nombre que una vuelta anterior dejó en otra miniatura: dos elementos con el mismo nombre
+  // hacen que el navegador aborte la transición (InvalidStateError).
+  document.addEventListener('astro:before-preparation', (event) => {
+    document.querySelectorAll<HTMLElement>('[data-vitral-thumb]').forEach((el) => el.style.removeProperty('view-transition-name'))
+    const thumb = event.sourceElement?.closest('[data-vitral-source]')?.querySelector<HTMLElement>('[data-vitral-thumb]')
+    if (!thumb) {
+      document.querySelector<HTMLElement>('[data-vitral]')?.style.removeProperty('view-transition-name')
+      return
+    }
+    document.querySelector<HTMLElement>('[data-vitral]')?.style.setProperty('view-transition-name', 'none')
+    thumb.style.setProperty('view-transition-name', 'vitral')
+  })
+
+  // Al volver de un caso a una lista, el vitral se reduce hasta la miniatura de ese caso si está en la página nueva.
+  document.addEventListener('astro:before-swap', (event) => {
+    const slug = document.querySelector<HTMLElement>('[data-vitral][data-case]')?.dataset.case
+    if (!slug) return
+    const thumb = event.newDocument.querySelector<HTMLImageElement>(`[data-vitral-source][data-case="${CSS.escape(slug)}"] [data-vitral-thumb]`)
+    if (!thumb) return
+    thumb.loading = 'eager'
+    event.newDocument.querySelector<HTMLElement>('[data-vitral]')?.style.setProperty('view-transition-name', 'none')
+    thumb.style.setProperty('view-transition-name', 'vitral')
+  })
+
+  // Destello: la luz atraviesa el vidrio cerca del puntero. Solo puntero fino y movimiento permitido.
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  let pointer = { x: 0, y: 0 }
+  let frame = 0
+  document.addEventListener('pointermove', (event) => {
+    if (!finePointer.matches || reducedMotion.matches) return
+    pointer = { x: event.clientX, y: event.clientY }
+    if (frame) return
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      const glass = document.querySelector<HTMLElement>('[data-vitral] .vitral-glass')
+      if (!glass) return
+      const rect = glass.getBoundingClientRect()
+      const px = (pointer.x - rect.left) / rect.width
+      const py = (pointer.y - rect.top) / rect.height
+      const near = px > -0.2 && px < 1.2 && py > -0.2 && py < 1.2
+      glass.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`)
+      glass.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`)
+      glass.style.setProperty('--glow', near ? '1' : '0')
+    })
+  })
+</script>
+
+<style>
+  .skip {
+    position: absolute; top: 8px; left: 8px; z-index: 30; padding: 12px;
+    color: var(--paper-ink); background: var(--paper); transform: translateY(-180%);
+  }
+  .skip:focus { transform: none; }
+  .mast {
+    position: sticky; top: 0; z-index: 20; display: flex; gap: 24px; align-items: center; justify-content: space-between;
+    padding: 12px var(--gutter); background: var(--canvas); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; flex-shrink: 0; gap: 10px; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
+  .brand img { width: 44px; height: 44px; object-fit: contain; }
+  .brand span { font: 18px/1.1 var(--font-display); }
+  .main-nav { display: flex; gap: 20px; align-items: center; min-width: 0; }
+  .main-nav a {
+    position: relative; display: flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--muted-ink);
+    text-decoration: none; transition: color var(--duration-quick) ease;
+  }
+  .main-nav a:hover { color: var(--ink); }
+  .main-nav a[aria-current='page'] { color: var(--action); }
+  /* Elemento propio para que la marca se deslice entre secciones con View Transitions. */
+  .nav-mark { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; background: var(--action); view-transition-name: nav-mark; }
+  main { display: block; min-height: 60vh; }
+  main:focus { outline: 0; }
+  .footer {
+    display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+    padding: 20px var(--gutter); font-size: 12px; color: var(--muted-ink); border-top: 1px solid var(--line);
+  }
+  .footer-links { display: flex; gap: 20px; }
+  .footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--action); }
+
+  @media (min-width: 1000px) {
+    .mast { padding-inline: var(--gutter); }
+  }
+  @media (max-width: 540px) {
+    .mast { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+    .brand img { width: 40px; height: 40px; }
+    .main-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; width: 100%; }
+    .main-nav a { justify-content: center; font-size: 11px; white-space: nowrap; }
+  }
+</style>
