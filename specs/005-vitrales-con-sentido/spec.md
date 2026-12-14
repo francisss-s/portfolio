@@ -65,7 +65,7 @@ Cada vitral dice algo, y el sistema se entiende sin explicarlo:
   - **Paños:** su número solo cuenta una estructura que el caso ya afirma:
     - MARCOR, 4 (roles del flujo de bodega);
     - Modernización documental, 2 (flujo principal y trabajo pesado aparte);
-    - West Ingeniería, 3 (MRP adoptado, simulación no entregada, LastMile por revisar).
+    - West Ingeniería, 3 (MRP adoptado, simulación no entregada, prototipo de rutas por revisar).
   - **Trayectoria:** su ventanal tiene 3 paños, uno por empresa en orden cronológico (West, CyD, MARCOR), unidos por un camino ascendente. Reemplaza a Camino.
 - **R4e. Serie personal («la nave de noche»).** Aprobada para generación el 2026-12-13.
   - **Lo común:** el mismo ventanal que la serie laboral, pero de noche: en el trébol, una luna con pocas estrellas en lugar del sol. Cielo cobalto e índigo, luz cálida de lámparas y el mismo acabado.
@@ -84,10 +84,10 @@ Cada vitral dice algo, y el sistema se entiende sin explicarlo:
   - **Perfil y 404:** ventanal de un paño con la figura sentada mirando la constelación (paleta índigo).
   - **Contacto:** ventanal de 2 paños, una puerta iluminada en cada uno y el puente que cruza el parteluz.
 - **R4d. Un caso por empresa.** Pedido de Francisco el 2026-12-13 («¿por qué West separado?»).
-  - **Qué cambia:** «Planificación en West» y «LastMile» se unen en el caso `west` (`/trayectoria/west`), igual que MARCOR reúne varios sistemas.
+  - **Qué cambia:** «Planificación en West» y el prototipo de rutas se unen en el caso `west` (`/trayectoria/west`), igual que MARCOR reúne varios sistemas.
   - **Qué se conserva:** cada trabajo mantiene su resultado en su propia sección (adoptado, no entregado, por revisar); ningún resultado se traslada a otro.
   - **Relación con SPEC-002:** reemplaza su decisión de contarlos como casos separados.
-  - **Consecuencias:** Proyectos pasa a 10 casos, 3 de ellos laborales. Desaparecen las rutas `/trayectoria/planificacion-west` y `/trayectoria/lastmile`, que no estaban publicadas con este contenido.
+  - **Consecuencias:** Proyectos pasa a 10 casos, 3 de ellos laborales. Desaparecen las rutas `/trayectoria/planificacion-west` y la del prototipo de rutas, que no estaban publicadas con este contenido.
 - **R5. Son metáforas, no evidencia.** Un vitral nunca muestra:
   - pantallas, datos, lugares reales, marcas ni clientes;
   - algo que el caso no afirme.

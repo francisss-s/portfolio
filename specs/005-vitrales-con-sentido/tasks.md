@@ -16,7 +16,7 @@
 - [x] I2 (R4b) `scripts/preparar-vitral.mjs`: fondo transparente por relleno desde las esquinas, WebP con alfa.
 - [x] I3 (R4b) `Vitral.astro` y `ProjectEntry.astro`: proporción, medidas, destello y miniatura por forma.
 - [x] I4 Pruebas de forma en las clases y en los casos.
-- [x] I5 (R2, R4c) Serie laboral v2 asignada a MARCOR, Modernización documental, Planificación West, LastMile y Trayectoria (vista previa, sin commit).
+- [x] I5 (R2, R4c) Serie laboral v2 asignada a MARCOR, Modernización documental, Planificación West, Prototipo de rutas y Trayectoria (vista previa, sin commit).
 - [ ] I6 Verificación: checks, capturas y transiciones hechos (transiciones en SPEC-007, registro 2026-12-14); faltan el teclado y el movimiento reducido en un navegador real.
 
 ## Registro — 2026-12-13
@@ -31,11 +31,11 @@
 - Serie laboral final con acentos de marca (R4c), cargada en el sitio:
   - MARCOR v5, en dorado.
   - Modernización documental v3, en azul.
-  - West Planificación v4 y LastMile v4, en cian como vidrio. La v3 tenía manchas de neón y se descartó.
+  - West Planificación v4 y Rutas v4, en cian como vidrio. La v3 tenía manchas de neón y se descartó.
   - Trayectoria v4.
 
   Lámina: `figcraft/exploracion/serie-laboral-v4.jpg`. Typecheck, lint, 23 pruebas y build pasan; revisada en capturas a 1754 px.
-- West unificado (R4d): caso `west` con 4 secciones (MRP, Simulación, LastMile, Cómo lo cuento), Trayectoria con un solo enlace, workflow y README actualizados. Mientras llega el ventanal de 3 paños, usa provisionalmente el de Planificación (v4). Typecheck, lint, 25 pruebas y build de 16 páginas pasan.
+- West unificado (R4d): caso `west` con 4 secciones (MRP, Simulación, Rutas, Cómo lo cuento), Trayectoria con un solo enlace, workflow y README actualizados. Mientras llega el ventanal de 3 paños, usa provisionalmente el de Planificación (v4). Typecheck, lint, 25 pruebas y build de 16 páginas pasan.
 - West v5 (3 paños) cargado en `ventanal-west.webp`. Serie laboral final: `figcraft/exploracion/serie-laboral-v5.jpg` (MARCOR v5, CyD v3, West v5, Trayectoria v4). Build de 16 páginas y captura a 1754 px del caso West.
 - Arte completo integrado (A5–A7):
   - Inicio usa el rosetón Jade v3, el único rosetón del sitio.

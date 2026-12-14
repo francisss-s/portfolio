@@ -38,7 +38,7 @@ Fuera de alcance: rediseño visual, nuevos textos profesionales, CV, correo, cap
 2. Desde Inicio, al abrir Lumoria desde su miniatura, el vitral Ámbar crece hasta la columna del caso; con movimiento reducido el cambio es inmediato.
 3. En `/proyectos` en escritorio, al enfocar con Tab el enlace de Nava-yt, el vitral muestra Índigo y «Nava-yt · Núcleo en desarrollo».
 4. Al pulsar «Laborales» quedan tres relatos y el contador lo anuncia; «Mostrar todos» restablece la lista.
-5. `/proyectos/optimizacion-rutas` lleva a `/trayectoria/lastmile`.
+5. `/proyectos/optimizacion-rutas` lleva al caso del prototipo de rutas en Trayectoria.
 6. Una ruta inexistente muestra la página 404 con enlaces a Inicio y Proyectos.
 7. `pnpm run build` genera todas las rutas en `dist/`; typecheck, lint y pruebas pasan.
 

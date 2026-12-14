@@ -22,7 +22,7 @@ Francisco confirmó el amarillo, la tipografía y el ritmo de Persona 4, junto c
 
 - MARCOR se revisará al final. Francisco sigue trabajando allí y pidió priorizar sus experiencias anteriores y proyectos personales. La información conversada sobre su proyecto actual es contexto de descubrimiento, no contenido autorizado para publicación. La revisión del contrato y del alcance compartible está pendiente; no se asume autorización por haber descrito el trabajo.
 - CyD se conserva como evidencia de backend y cloud.
-- En West se separará el MRP adoptado por Kunstmann de la simulación no entregada. No se asignará estado de finalización, causa de no entrega ni resultado de adopción a la simulación.
+- En West se separará el MRP adoptado por el cliente de la simulación no entregada. No se asignará estado de finalización, causa de no entrega ni resultado de adopción a la simulación.
 - La impresión buscada es que Francisco puede comprender junto a otros un problema poco definido y convertirlo en algo utilizable. Una decisión explicada debe destacar más que una lista de tecnologías.
 - Tras revisar el diagnóstico, Francisco pidió pasar la propuesta a FigCraft para explorarla creativamente y luego implementar. Se autoriza crear y guardar bocetos, manteniendo la implementación web para una etapa posterior a la selección.
 - Entregables de exploración: tres composiciones de baja fidelidad, tres direcciones visuales con contenido equivalente y sus adaptaciones móviles, más una muestra de lectura de caso. CV y contacto aún no confirmados se identificarán como pendientes y no se simularán enlaces funcionales.
@@ -40,7 +40,7 @@ Esta sección actualiza la selección inicial. Las propuestas visuales previas q
 | FichaNet | Colaboración con psicólogos, pausada por falta de tiempo | Caso breve acordado en la sección siguiente |
 | crocheSer | Proyecto para ayudar a la pareja de Francisco con sus creaciones | Contar la motivación personal y su fase de especificación; no presentarlo como aplicación terminada |
 | Mercadito | Proyecto con el que Francisco aprendía React | Evidencia formativa, con menor protagonismo y sin atribuirle uso comercial |
-| LastMile | Creado durante su trabajo en West | Revisar dentro de la experiencia laboral, no clasificarlo como proyecto personal |
+| Prototipo de rutas | Creado durante su trabajo en West | Revisar dentro de la experiencia laboral, no clasificarlo como proyecto personal |
 
 ### Flix Finder — origen y evolución confirmados
 
@@ -212,7 +212,7 @@ Propuesta: Flix Finder, Lumoria y el caso documental de CyD. Se complementan com
 - Contexto: formativo. Estado funcional actual pendiente de verificar.
 - Texto: «Proyecto de aprendizaje con React y TypeScript, planteado como una tienda de amigurumis con catálogo, filtros, carrito y gestión de productos y órdenes.»
 
-West y LastMile se trabajan como experiencia laboral. Separar MRP adoptado, simulación no entregada e interfaz logística, sin atribuir una optimización de rutas al código que solo agrupa órdenes. MARCOR queda para la revisión final y no se añade a esta propuesta.
+West y el prototipo de rutas se trabajan como experiencia laboral. Separar MRP adoptado, simulación no entregada e interfaz logística, sin atribuir una optimización de rutas al código que solo agrupa órdenes. MARCOR queda para la revisión final y no se añade a esta propuesta.
 
 ## Arquitectura de información propuesta para discutir
 

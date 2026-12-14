@@ -60,10 +60,10 @@ Los casos de West y CyD eran honestos, pero hablaban más de lo que no se afirma
 
 1. **West:** muestra el período, «Lo que hice» (7 puntos), los resultados después de «Lo que hice», el flujo del MRP y las cinco secciones (El problema, MRP, Simulación, Rutas, Mirada de hoy).
 2. **CyD:** muestra el período, «Lo que hice» y el flujo de la migración.
-3. **Ningún caso laboral** nombra al cliente de West, sus productos, el ERP ni el nombre interno del prototipo.
+3. **Ningún caso laboral** nombra al cliente de West, sus productos, el ERP ni el nombre interno del prototipo. La prueba comprueba la descripción genérica del cliente; para no publicarlos, no escribe los nombres prohibidos.
 4. **Trayectoria** fecha las tres experiencias.
 
 ## Dudas abiertas
 
 - **MARCOR (resuelta el 2026-12-14).** Francisco confirmó que lo correcto es lo que dijo en la conversación: cargo «Desarrollo Informático» y stack Next.js, NestJS, Python, Dokploy, agentes de IA, Claude y Codex. El sitio ya lo muestra así y no cambia. El perfil maestro está desactualizado en ese punto.
-- **Documentos anteriores.** Las especificaciones 002 a 006 y el historial de Git nombran al cliente de West. El repositorio es público.
+- **Documentos anteriores (resuelta el 2026-12-14).** A pedido de Francisco, las especificaciones 002 a 007 ya no nombran al cliente de West ni al prototipo de rutas. El historial de Git los conserva: borrarlos de ahí exige reescribirlo, y no se hizo.

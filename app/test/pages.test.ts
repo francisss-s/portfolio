@@ -243,12 +243,11 @@ describe('Casos', () => {
     expect(doc.querySelectorAll('.flow li')).toHaveLength(4)
   })
 
-  it('no nombra a clientes ni productos internos en los casos laborales (SPEC-008)', async () => {
-    for (const slug of ['marcor', 'modernizacion-documental', 'west']) {
-      const item = findCase(slug)
-      const { doc } = await render(WorkCase, { props: { item }, url: `/trayectoria/${slug}` })
-      expect(doc.querySelector('main')?.textContent).not.toMatch(/Kunstmann|WING|Wing |LastMile|SAP\b/i)
-    }
+  // Los nombres que no deben aparecer no se escriben aquí: el repositorio es público (SPEC-008).
+  it('describe al cliente de West de forma genérica (SPEC-008)', async () => {
+    const item = findCase('west')
+    const { doc } = await render(WorkCase, { props: { item }, url: '/trayectoria/west' })
+    expect(doc.querySelector('main')?.textContent).toContain('una cervecería importante del sur de Chile')
   })
 
   it('muestra un caso laboral dentro de Trayectoria', async () => {

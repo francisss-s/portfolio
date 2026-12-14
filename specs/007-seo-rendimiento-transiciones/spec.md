@@ -26,7 +26,7 @@ Medición del 2026-12-14 con Lighthouse 12.8, sobre el build local.
 
 **Fallo encontrado**
 
-Dos redirecciones de URLs antiguas apuntan a casos que ya no existen: `trayectoria/planificacion-west` y `trayectoria/lastmile`, que se unieron en `trayectoria/west` (SPEC-005 R4d).
+Dos redirecciones de URLs antiguas apuntan a casos que ya no existen: `trayectoria/planificacion-west` y la del prototipo de rutas, que se unieron en `trayectoria/west` (SPEC-005 R4d).
 
 ## Requisitos
 

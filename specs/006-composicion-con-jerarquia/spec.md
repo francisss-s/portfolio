@@ -80,7 +80,7 @@ El diagnóstico se hizo el 2026-12-13, con capturas de página completa.
 3. **Trayectoria:** muestra tres paradas laborales y la formación, en ese orden. Solo MARCOR muestra un período y la marca «Actual». Cada parada laboral enlaza a su caso.
 4. **Caso:** el `h1` está en la apertura. La ficha contiene participación, estado y base técnica cuando existen. La hoja conserva aportes, decisión, secciones, alcance y navegación entre casos.
 5. **MARCOR:** el flujo es una lista ordenada de los cuatro roles, dibujada como diagrama.
-6. **West:** el resumen muestra MRP (adoptado), Simulación (no entregada) y LastMile (por revisar), cada uno con texto.
+6. **West:** el resumen muestra MRP (adoptado), Simulación (no entregada) y el prototipo de rutas (por revisar), cada uno con texto.
 7. **Perfil:** cada tecnología de cada caso aparece en exactamente una capa y enlaza a los casos que la usan.
 8. **Movimiento:** la miniatura de un caso en Inicio, Proyectos o Trayectoria crece hasta el ventanal del caso, y al volver se reduce hasta ella. Con movimiento reducido no hay animación.
 9. **Accesibilidad:**
