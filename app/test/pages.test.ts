@@ -207,12 +207,15 @@ describe('Casos', () => {
     expectUniqueTransitionNames(doc)
   })
 
-  it('resume el resultado de cada trabajo de West con texto (SPEC-006 R10)', async () => {
+  it('resume el resultado de cada trabajo de West con texto, después de lo que hice (SPEC-006 R10, SPEC-008 R3)', async () => {
     const item = findCase('west')
     const { doc } = await render(WorkCase, { props: { item }, url: '/trayectoria/west' })
     const outcomes = [...doc.querySelectorAll('.outcome')].map((node) => [node.querySelector('strong')?.textContent, node.querySelector('.outcome-label')?.textContent])
-    expect(outcomes).toEqual([['MRP', 'Adoptado por Kunstmann'], ['Simulación', 'No se entregó'], ['LastMile', 'Aporte y estado por revisar']])
+    expect(outcomes).toEqual([['MRP', 'Adoptado por el cliente'], ['Simulación', 'No llegó a entregarse'], ['Rutas', 'Prototipo en pausa, con resultados teóricos']])
     expect(doc.querySelectorAll('.outcome--adopted, .outcome--stopped, .outcome--pending')).toHaveLength(3)
+    const contributions = doc.querySelector('.contributions')
+    const summary = doc.querySelector('.outcomes')
+    expect(contributions && summary && contributions.compareDocumentPosition(summary) & 4).toBeTruthy()
   })
 
   it('no muestra resultado por trabajo en un caso de un solo trabajo', async () => {
@@ -221,13 +224,31 @@ describe('Casos', () => {
     expect(doc.querySelector('.outcomes')).toBeNull()
   })
 
-  it('cuenta West como un caso con tres trabajos, cada uno con su estado', async () => {
+  it('cuenta West desde el problema, con el flujo del MRP y su período (SPEC-008 R1, R2, R4)', async () => {
     const item = findCase('west')
     const { dom, doc } = await render(WorkCase, { props: { item }, url: '/trayectoria/west' })
-    expect([...doc.querySelectorAll('.margin-note')].map((node) => node.textContent)).toEqual(['01 / MRP · adoptado', '02 / Simulación · no entregada', '03 / LastMile · por revisar', '04 / Cómo lo cuento'])
+    expect([...doc.querySelectorAll('.margin-note')].map((node) => node.textContent)).toEqual(['01 / El problema', '02 / MRP · adoptado', '03 / Simulación · no entregada', '04 / Rutas · prototipo', '05 / Mirada de hoy'])
+    expect([...doc.querySelectorAll('.flow li strong')].map((node) => node.textContent)).toEqual(['Recetas', 'Árbol de composición', 'MRP', 'Inventario'])
+    expect(doc.querySelector('.meta')?.textContent).toContain('De diciembre de 2022 a noviembre de 2025')
     expect(doc.querySelector('a[rel="prev"]')?.getAttribute('href')).toBe('/trayectoria/modernizacion-documental/')
     expect(doc.querySelector('a[rel="next"]')).toBeNull()
     await expectAccessible(dom)
+  })
+
+  it('cuenta CyD con su período, lo que hice y el flujo de la migración (SPEC-008 R1, R2)', async () => {
+    const item = findCase('modernizacion-documental')
+    const { doc } = await render(WorkCase, { props: { item }, url: '/trayectoria/modernizacion-documental' })
+    expect(doc.querySelector('.meta')?.textContent).toContain('De diciembre de 2025 a mayo de 2026')
+    expect(doc.querySelectorAll('.contributions li').length).toBeGreaterThan(3)
+    expect(doc.querySelectorAll('.flow li')).toHaveLength(4)
+  })
+
+  it('no nombra a clientes ni productos internos en los casos laborales (SPEC-008)', async () => {
+    for (const slug of ['marcor', 'modernizacion-documental', 'west']) {
+      const item = findCase(slug)
+      const { doc } = await render(WorkCase, { props: { item }, url: `/trayectoria/${slug}` })
+      expect(doc.querySelector('main')?.textContent).not.toMatch(/Kunstmann|WING|Wing |LastMile|SAP\b/i)
+    }
   })
 
   it('muestra un caso laboral dentro de Trayectoria', async () => {
@@ -235,9 +256,6 @@ describe('Casos', () => {
     const { doc } = await render(WorkCase, { props: { item }, url: '/trayectoria/west' })
     expect(doc.querySelector('.paper-top a')?.textContent).toContain('Trayectoria')
     expect(doc.querySelector('.main-nav [aria-current="page"]')?.textContent).toBe('Trayectoria')
-    expect(doc.querySelector('.contributions')).toBeNull()
-    expect(doc.querySelector('.meta')?.textContent).not.toMatch(/Período/)
-    expect(doc.querySelector('.steps')).toBeNull()
   })
 
   it('no muestra la base técnica cuando el caso no la tiene', async () => {
@@ -261,13 +279,13 @@ describe('Páginas de lectura', () => {
     await expectAccessible(dom)
   })
 
-  it('Trayectoria recorre del presente al pasado y solo fecha lo confirmado (SPEC-006 R4)', async () => {
+  it('Trayectoria recorre del presente al pasado y fecha cada experiencia (SPEC-006 R4, SPEC-008 R1)', async () => {
     const { doc } = await render(Trajectory, { url: '/trayectoria' })
     const stops = [...doc.querySelectorAll('.timeline > .stop')]
     expect(stops.map((stop) => stop.querySelector('h2')?.textContent)).toEqual(['MARCOR', 'CyD Tecnología', 'West Ingeniería', 'Una base para seguir creciendo'])
     expect(stops.map((stop) => stop.querySelector('.stop-when strong')?.textContent ?? null)).toEqual(['Actual', null, null, null])
     expect(stops[0].querySelector('.stop-when')?.textContent).toContain('Desde octubre de 2026')
-    expect(stops.slice(1, 3).map((stop) => stop.querySelector('.stop-when')?.textContent)).toEqual(['Experiencia previa', 'Experiencia previa'])
+    expect(stops.slice(1, 3).map((stop) => stop.querySelector('.stop-when')?.textContent)).toEqual(['De diciembre de 2025 a mayo de 2026', 'De diciembre de 2022 a noviembre de 2025'])
     expect(stops.slice(0, 3).map((stop) => stop.querySelector('a.text-link')?.getAttribute('href'))).toEqual(['/trayectoria/marcor/', '/trayectoria/modernizacion-documental/', '/trayectoria/west/'])
     for (const stop of stops.slice(0, 3)) expect(stop.querySelector('[data-vitral-source] [data-vitral-thumb]')?.getAttribute('alt')).toBe('')
     expectUniqueTransitionNames(doc)

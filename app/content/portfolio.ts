@@ -93,7 +93,7 @@ export const home = {
       case: "modernizacion-documental",
       role: "CyD Tecnología · Backend Developer",
       title: "Modernización del backend de una plataforma documental, llevada a producción.",
-      text: "Trabajé en la migración de datos y en el procesamiento asíncrono en Google Cloud, separando las operaciones pesadas del flujo principal para sostener una transición gradual.",
+      text: "Fui el único backend de la migración desde Firebase a NestJS, MongoDB y Google Cloud, y saqué las descargas masivas del API principal con Cloud Tasks y Cloud Run Jobs.",
       stack: [
         "TypeScript",
         "NestJS",
@@ -104,11 +104,12 @@ export const home = {
     {
       case: "west",
       role: "West Ingeniería · Ingeniero de Software",
-      title: "Un MRP de planificación productiva, adoptado por Kunstmann.",
-      text: "Trabajé en soluciones de planificación productiva y logística con un rol full stack, desde los datos hasta la interfaz.",
+      title: "Un MRP de planificación productiva, adoptado por una cervecería.",
+      text: "Como referente técnico, replanteé la solución con el cliente y coordiné el desarrollo de un MRP para planificar materiales e inventario.",
       stack: [
+        "Oracle PL/SQL",
         "Python",
-        "Oracle PL/SQL"
+        "OR-Tools"
       ]
     }
   ],
@@ -415,85 +416,155 @@ export const cases: readonly PortfolioCase[] = [
     limit: "Caso contado a grandes rasgos: nombra los roles del flujo de bodega, pero no incluye nombres de sistemas internos, datos, pantallas ni métricas de la empresa."
   },
   {
+    // Fuente: perfil maestro de postulaciones y LinkedIn de Francisco (SPEC-008, 2026-12-14).
+    // Sin nombres internos: «plataforma documental», no el nombre del sistema.
     slug: "modernizacion-documental",
-    name: "Modernización documental",
+    name: "CyD Tecnología",
     category: "laboral",
-    label: "Experiencia previa · producción",
+    label: "Experiencia previa · en producción",
     status: "completed",
     art: "modernizacion",
-    question: "Cambiar el backend sin perder de vista la operación.",
-    subtitle: "Experiencia de backend y cloud en CyD Tecnología.",
+    question: "Migrar un backend en producción sin detener a quienes lo usan.",
+    subtitle: "Único backend de la modernización de una plataforma documental, de Firebase a NestJS, MongoDB y Google Cloud.",
     role: "Backend Developer",
+    period: "De diciembre de 2025 a mayo de 2026",
     stack: [
       "TypeScript",
       "NestJS",
       "MongoDB",
-      "Google Cloud"
+      "Google Cloud",
+      "Cloud Run Jobs",
+      "Cloud Tasks",
+      "Cloud Storage",
+      "Docker",
+      "GitLab CI/CD",
+      "Jest"
     ],
-    decision: "Separar trabajo pesado y procesamiento asíncrono para una transición gradual.",
+    decision: "Medir qué rompía las descargas grandes antes de decidir dónde ejecutarlas.",
+    contributions: [
+      "Único backend de la migración: arquitectura y desarrollo completo del nuevo backend en NestJS.",
+      "Modelos de datos en MongoDB y herramientas para migrar los datos desde Firestore y los documentos desde Google Drive.",
+      "Endpoints y lógica de negocio para correspondencia, adjuntos, cargos y gestión documental, con paginación reutilizable y filtros resueltos en el backend.",
+      "Flujo asíncrono de descargas masivas con Cloud Tasks y Cloud Run Jobs, validado en producción.",
+      "Pruebas E2E por módulo y de integración con Jest y MongoDB, documentación Swagger/OpenAPI y monitoreo de errores con Sentry.",
+      "Pipelines de GitLab CI/CD con caché e imágenes actualizadas: el despliegue habitual pasó a tomar menos de la mitad del tiempo.",
+      "Apoyo en el frontend con Next.js y en un sistema interno de gestión de desempeño."
+    ],
     sections: [
       {
-        title: "El contexto",
-        body: "Trabajé en la modernización del backend de una plataforma documental. El alcance descrito incluye migración de datos y procesamiento asíncrono en Google Cloud."
+        label: "Contexto",
+        title: "Una plataforma lenta, cara y difícil de operar",
+        body: "La plataforma servía para enviar y recibir correspondencia, gestionar adjuntos y administrar los archivos de distintos proyectos. Funcionaba sobre Firebase/Firestore y Google Drive, y tenía problemas de lentitud, de carga de archivos y de costos. Fui el único backend de su modernización: diseñé y construí el nuevo backend en NestJS con MongoDB y Cloud Storage, mientras el equipo frontend la modernizaba en paralelo con Next.js."
       },
       {
-        title: "Mi foco",
-        body: "El caso se concentra en backend, datos y ejecución de operaciones fuera de la solicitud principal. La contribución individual y los límites del trabajo se explicarán con material permitido."
+        label: "Migración",
+        title: "Cambiar el backend sin detener la operación",
+        body: "Construí herramientas para llevar los datos de Firestore a MongoDB y los documentos de Google Drive a Cloud Storage, conservando la estructura que conocían los usuarios. La migración fue gradual:",
+        steps: [
+          { title: "Herramientas", body: "Scripts que migran datos y documentos y conservan su estructura lógica." },
+          { title: "Ambiente de pruebas", body: "La migración se validó completa en test antes de tocar producción." },
+          { title: "Por unidades", body: "En producción se migró de forma progresiva, una unidad documental a la vez." },
+          { title: "Fuera de horario punta", body: "Los cambios se ejecutaron fuera del horario de mayor uso para reducir el impacto." }
+        ]
       },
       {
-        title: "La decisión que quiero mostrar",
-        body: "Separar operaciones pesadas del flujo principal y sostener una transición gradual. El interés técnico está en el criterio y en sus consecuencias operativas."
+        label: "Descargas masivas",
+        title: "Medir antes de decidir",
+        body: "En pruebas con descargas grandes, el backend se reiniciaba. Con las métricas de Google Cloud vi que CPU y memoria subían hasta el límite de los pods. Propuse sacar ese trabajo del API principal: Cloud Tasks encola cada descarga y un Cloud Run Job la procesa, con estados, polling controlado, manejo de errores, idempotencia y archivos temporales en Cloud Storage. Elegí Cloud Run Jobs por su costo para la carga esperada. El equipo aprobó probarlo; lo implementé y validé en desarrollo, pruebas y producción, y las descargas se completan sin interrumpir el API."
       },
       {
-        title: "Evidencia y límites",
-        body: "El contenido profesional existente describe trabajo llevado a producción. No se verifica la operación actual ni se exponen datos, código o documentos internos. No incluyo métricas de despliegue sin respaldo revisado."
+        label: "Calidad y despliegue",
+        title: "Pruebas, errores visibles y despliegues más rápidos",
+        body: "El nuevo backend tiene pruebas E2E por módulo y de integración con Jest y MongoDB, documentación Swagger/OpenAPI y Sentry para ver los errores. En GitLab CI/CD actualicé dependencias y la imagen base de Node.js e incorporé caché; según los pipelines, el despliegue habitual pasó a tomar menos de la mitad del tiempo. También evalué PM2 sobre Kubernetes y participé en retirarlo: la plataforma ya reiniciaba y controlaba los procesos, así que solo sumaba complejidad."
+      },
+      {
+        label: "Con agentes de código",
+        title: "Especificar antes de delegar",
+        body: "Durante la migración trabajé con Spec-Driven Development, usando Codex y GitHub Copilot con modelos Claude. Antes de delegar una implementación o un refactor sobre el sistema en producción, definía la especificación, las restricciones, el contexto técnico y los criterios de aceptación."
+      },
+      {
+        label: "Mirada de hoy",
+        title: "Lo que revisaría",
+        body: "Mantendría el principio de sacar los procesos pesados del API principal, pero revisaría la implementación de los jobs, reforzaría la reutilización de lógica y acordaría antes con frontend contratos de API explícitos para cada pantalla. Para seguir el estado de los procesos volvería a evaluar polling, SSE o WebSockets según el volumen y la complejidad, y agregaría una limpieza explícita de los archivos parciales de jobs fallidos."
       }
     ],
-    limit: "Caso profesional en preparación editorial. Material interno no publicado; detalle y capturas sujetos a revisión."
+    limit: "Experiencia profesional anterior. No se publican datos, documentos ni código de la empresa."
   },
   {
-    // Un caso por empresa (SPEC-005, 2026-12-13): une «Planificación en West» y «LastMile».
-    // Cada trabajo conserva su resultado en su propia sección; ninguno se traslada a otro.
+    // Un caso por empresa (SPEC-005). Fuente: perfil maestro de postulaciones y LinkedIn de Francisco (SPEC-008).
+    // Solo se nombra a West: el cliente y los productos se describen de forma genérica, a pedido de Francisco.
     slug: "west",
     name: "West Ingeniería",
     category: "laboral",
-    label: "Experiencia previa · estado por trabajo",
-    status: "mixed",
+    label: "Experiencia previa · MRP adoptado",
+    status: "completed",
     art: "west",
-    question: "Tres trabajos, cada uno con su propio resultado.",
-    subtitle: "Planificación productiva y logística como Ingeniero de Software.",
-    role: "Ingeniero de Software",
+    question: "Replantear un MRP hasta que el cliente lo adoptara.",
+    subtitle: "Referente técnico de una solución de planificación productiva para una cervecería importante del sur de Chile.",
+    role: "Ingeniero de Software · referente técnico del producto",
+    period: "De diciembre de 2022 a noviembre de 2025",
     stack: [
+      "Oracle PL/SQL",
+      "Oracle Database",
       "Python",
-      "Oracle PL/SQL"
+      "Pyomo",
+      "OR-Tools",
+      "JavaScript",
+      "jQuery",
+      "HTML",
+      "CSS",
+      "AWS",
+      "Docker",
+      "OSRM",
+      "OpenStreetMap"
     ],
-    decision: "Contar cada trabajo por separado, con su alcance real.",
+    decision: "Volver a levantar los requisitos con el cliente antes de seguir construyendo.",
+    contributions: [
+      "Rol técnico principal en la solución de planificación productiva: desarrollo full stack, lógica de negocio, inventario y reportes. Coordiné avances y repartí tareas del equipo.",
+      "Contraparte técnica del cliente, incluida su gerencia de Supply Chain: levanté requisitos y llevé buena parte de las reuniones.",
+      "Gestor de recetas y árboles de composición de productos, desde el mosto hasta el envasado.",
+      "MRP para proyectar materias primas a distintos horizontes, alertar quiebres de stock y mostrar el inventario detenido.",
+      "Lógica de negocio en Oracle PL/SQL, con procedimientos almacenados, transacciones y consultas sobre Oracle Database en AWS.",
+      "Interfaces web con HTML, CSS, JavaScript y jQuery.",
+      "Prototipo de optimización de rutas de última milla con Python y OR-Tools, con OSRM y OpenStreetMap en Docker."
+    ],
     sections: [
       {
+        label: "El problema",
+        title: "Una solución que no respondía al cliente",
+        body: "West desarrolla productos propios para empresas y los adapta a cada cliente. Participé en varios, con mi mayor responsabilidad en su solución de planificación productiva. Ahí detecté que la versión inicial no respondía a lo que necesitaba el cliente, una cervecería importante del sur de Chile. Volví a levantar requisitos con su equipo y replanteamos la solución."
+      },
+      {
         label: "MRP · adoptado",
-        outcome: { work: "MRP", label: "Adoptado por Kunstmann", tone: "adopted" },
-        title: "Un MRP adoptado por Kunstmann",
-        body: "El MRP fue adoptado por Kunstmann. Ese resultado corresponde a ese trabajo y no se traslada a otros desarrollos realizados durante la misma experiencia."
+        outcome: { work: "MRP", label: "Adoptado por el cliente", tone: "adopted" },
+        title: "De la receta al cálculo de materiales",
+        body: "Con datos exportados desde el ERP del cliente construimos árboles de receta desde el mosto hasta el envasado. Esa estructura alimenta el MRP. El cliente adoptó el MRP y sus configuraciones, y la información de planificación, que dependía de planillas, quedó centralizada en un sistema.",
+        steps: [
+          { title: "Recetas", body: "Un gestor carga componentes, subrecetas y relaciones entre etapas productivas." },
+          { title: "Árbol de composición", body: "Cada producto final se descompone hasta sus materias primas, con trazabilidad de componentes." },
+          { title: "MRP", body: "Proyecta las necesidades de materias primas a distintos horizontes de tiempo." },
+          { title: "Inventario", body: "Alerta quiebres de stock y muestra el stock disponible y el detenido." }
+        ]
       },
       {
         label: "Simulación · no entregada",
-        outcome: { work: "Simulación", label: "No se entregó", tone: "stopped" },
-        title: "Una simulación que no se entregó",
-        body: "La simulación fue un trabajo distinto que no se entregó. No se inventa una causa, una adopción ni un resultado final para completarle la historia."
+        outcome: { work: "Simulación", label: "No llegó a entregarse", tone: "stopped" },
+        title: "Saber cuándo no comprometer una fecha",
+        body: "La simulación productiva fue un frente distinto, modelado con Python y Pyomo, que incluía estimar las horas hombre y el personal requerido por turno. No llegó a una entrega final: comuniqué que los avances parciales no permitían comprometer una fecha responsable."
       },
       {
-        label: "LastMile · por revisar",
-        outcome: { work: "LastMile", label: "Aporte y estado por revisar", tone: "pending" },
-        title: "Una interfaz logística",
-        body: "LastMile fue creado durante mi trabajo en West. La revisión identifica una interfaz logística y trabajo de agrupación de órdenes; eso no basta para afirmar que implementa por sí mismo un optimizador de rutas. El aporte individual, el estado funcional y el material que puede compartirse requieren revisión."
+        label: "Rutas · prototipo",
+        outcome: { work: "Rutas", label: "Prototipo en pausa, con resultados teóricos", tone: "pending" },
+        title: "Optimización de última milla",
+        body: "Desarrollé un prototipo de optimización de rutas con Python y OR-Tools. Modela puntos de recolección, capacidad de vehículos y eficiencia del recorrido, y usa OSRM y OpenStreetMap en Docker para calcular recorridos sobre el mapa. Llegó a resultados teóricos y luego se pausó."
       },
       {
-        label: "Cómo lo cuento",
-        title: "Qué conservar al contarlo",
-        body: "Esta experiencia aporta contexto de planificación productiva y logística, con trabajo full stack. Una explicación clara del problema, mi aporte y las decisiones tiene más valor que agrupar todos los desarrollos bajo una afirmación de éxito."
+        label: "Mirada de hoy",
+        title: "Lo que haría distinto",
+        body: "Concentramos mucha lógica de negocio en PL/SQL. Hoy evaluaría mover parte de ella a una capa de aplicación, para facilitar pruebas, versionado y evolución, considerando la cercanía a los datos, el volumen y la arquitectura existente: los procedimientos almacenados siguen siendo válidos en el contexto adecuado."
       }
     ],
-    limit: "Experiencia profesional anterior. Los resultados y estados se distinguen por trabajo; no se publica material interno ni se afirma una optimización de rutas validada."
+    limit: "Experiencia profesional anterior. No se publican datos, pantallas ni código de West ni de sus clientes."
   }
 ]
 

@@ -34,4 +34,4 @@
   - Se retiraron `.paper .meta` y `.paper .steps`.
   - `AGENTS.md` ya no menciona la vista previa.
 - **Capturas en blanco:** en capturas headless de ventana muy alta (3000 px), el ventanal de la apertura sale en blanco. A 1280 × 800 y 1440 × 1500 se ve bien. Es un efecto de la captura, igual que en SPEC-005.
-- **Pendiente:** fechas de CyD y West (duda abierta de la spec). Mientras no estén, la línea de tiempo muestra «Experiencia previa».
+- **Resuelto en SPEC-008 (2026-12-14):** fechas de CyD y West, tomadas del LinkedIn de Francisco.

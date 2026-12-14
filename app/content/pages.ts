@@ -4,7 +4,7 @@
 export const trajectory = {
   label: 'Experiencia profesional',
   title: ['Procesos reales.', 'Decisiones que importan.'],
-  deck: 'Hoy desarrollo sistemas internos con agentes de IA; antes trabajé en backend, cloud y soluciones de planificación. Cada caso conserva su alcance y sus límites.',
+  deck: 'Hoy desarrollo sistemas internos con agentes de IA; antes trabajé en backend, cloud y soluciones de planificación. Cada caso cuenta el problema, lo que construí y su resultado.',
   stops: [
     {
       company: 'MARCOR',
@@ -24,22 +24,22 @@ export const trajectory = {
       role: 'Backend Developer',
       current: false,
       case: 'modernizacion-documental',
-      heading: 'Modernización documental',
+      heading: 'Único backend de una migración en producción',
       paragraphs: [
-        'Migración de backend, procesamiento asíncrono y operación en Google Cloud.',
-        'El relato se concentra en una transición gradual y en separar trabajo pesado del flujo principal.',
+        'Diseñé y construí el nuevo backend de una plataforma documental, migrando desde Firebase y Google Drive hacia NestJS, MongoDB y Cloud Storage.',
+        'Diagnostiqué con métricas de Google Cloud por qué fallaban las descargas grandes y las saqué del API principal con Cloud Tasks y Cloud Run Jobs.',
       ],
-      linkLabel: 'Leer el caso de backend y cloud',
+      linkLabel: 'Leer el caso de CyD',
     },
     {
       company: 'West Ingeniería',
       role: 'Ingeniero de Software',
       current: false,
       case: 'west',
-      heading: 'Planificación productiva y logística',
+      heading: 'Un MRP adoptado por una cervecería',
       paragraphs: [
-        'El MRP adoptado por Kunstmann y la simulación no entregada se cuentan como trabajos distintos.',
-        'LastMile también pertenece a esta experiencia laboral. Su interfaz y un optimizador de rutas no se consideran equivalentes.',
+        'Referente técnico de una solución de planificación productiva: replanteé la solución con el cliente y coordiné el desarrollo de un MRP que adoptó.',
+        'Gestor de recetas, MRP e inventario sobre Oracle PL/SQL; simulación con Pyomo y un prototipo de rutas con OR-Tools.',
       ],
       linkLabel: 'Leer el caso de West',
     },
@@ -48,11 +48,12 @@ export const trajectory = {
     label: 'Formación',
     heading: 'Una base para seguir creciendo',
     items: [
-      'Ingeniería Civil en Informática, Universidad Austral de Chile.',
-      'Certificación Google Cloud Associate Cloud Engineer, según el contenido profesional revisado.',
+      'Ingeniería Civil en Informática, Universidad Austral de Chile. Titulado con distinción en noviembre de 2024.',
+      'Certificación Google Cloud Associate Cloud Engineer.',
+      'Inglés B2, certificado EF SET (59/100).',
     ],
   },
-  scope: 'Los casos profesionales explican el trabajo sin mostrar documentos, datos ni código internos. No se extrapolan resultados de un proyecto a otro.',
+  scope: 'Los casos explican el trabajo sin mostrar documentos, datos ni código de las empresas ni de sus clientes.',
 } as const
 
 export const profilePage = {

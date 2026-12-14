@@ -3,11 +3,12 @@
 import { cases, type PortfolioCase } from './portfolio'
 
 export const stackLayers = [
-  { name: 'Lenguajes', techs: ['TypeScript', 'Python', 'Dart', 'Rust'] },
-  { name: 'Frontend', techs: ['Next.js', 'React', 'Astro', 'Flutter'] },
-  { name: 'Backend', techs: ['NestJS', 'Hono', 'Rails API'] },
-  { name: 'Datos', techs: ['MongoDB', 'Oracle PL/SQL', 'SQLite', 'D1'] },
-  { name: 'Cloud y despliegue', techs: ['Google Cloud', 'Dokploy', 'Cloudflare'] },
+  { name: 'Lenguajes', techs: ['TypeScript', 'JavaScript', 'Python', 'Dart', 'Rust'] },
+  { name: 'Frontend', techs: ['Next.js', 'React', 'Astro', 'Flutter', 'jQuery', 'HTML', 'CSS'] },
+  { name: 'Backend', techs: ['NestJS', 'Hono', 'Rails API', 'Jest'] },
+  { name: 'Datos', techs: ['MongoDB', 'Oracle PL/SQL', 'Oracle Database', 'SQLite', 'D1'] },
+  { name: 'Cloud y despliegue', techs: ['Google Cloud', 'Cloud Run Jobs', 'Cloud Tasks', 'Cloud Storage', 'AWS', 'Docker', 'GitLab CI/CD', 'Dokploy', 'Cloudflare'] },
+  { name: 'Optimización y rutas', techs: ['Pyomo', 'OR-Tools', 'OSRM', 'OpenStreetMap'] },
   { name: 'IA', techs: ['Agentes de IA', 'Claude', 'Codex'] },
 ] as const
 

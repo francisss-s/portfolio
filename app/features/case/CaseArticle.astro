@@ -24,13 +24,14 @@ const outcomes = item.sections.flatMap((section) => (section.outcome ? [section.
   <div class="case-file-slot"><CaseFile item={item} /></div>
   <div class="case-sheet">
     <Papyrus back={back} label={`${item.name} · ${item.label}`}>
-      {outcomes.length > 0 && <OutcomeSummary outcomes={outcomes} slug={item.slug} />}
       {item.contributions && (
         <section class="contributions" aria-labelledby={`aportes-${item.slug}`}>
           <h2 id={`aportes-${item.slug}`}>Lo que hice</h2>
           <ul>{item.contributions.map((contribution) => <li>{contribution}</li>)}</ul>
         </section>
       )}
+      {/* Primero lo que hice; después, el resultado de cada trabajo (SPEC-008 R3). */}
+      {outcomes.length > 0 && <OutcomeSummary outcomes={outcomes} slug={item.slug} />}
       <p class="pullquote">{item.decision}</p>
       {item.sections.map((section, index) => (
         <section class:list={['note-row', { 'note-row--flow': section.steps }]}>

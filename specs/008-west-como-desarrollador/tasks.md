@@ -1,0 +1,25 @@
+# Tareas — SPEC-008
+
+El cambio es de contenido y reutiliza los componentes de SPEC-006 (`ProcessFlow`, `OutcomeSummary`, `CaseFile`), así que no requiere un plan separado.
+
+- [x] T1 (R1, R2, R3, R4, R7) Reescribir los casos de West y CyD en `app/content/portfolio.ts`.
+- [x] T2 (R3) `CaseArticle` muestra el resumen de resultados después de «Lo que hice».
+- [x] T3 (R5) Inicio (`home.experience`) y Trayectoria (`pages.ts`): relatos, formación y alcance.
+- [x] T4 (R6) `stack.ts`: tecnologías nuevas y la capa «Optimización y rutas».
+- [x] T5 Pruebas de los escenarios 1 a 4, incluida la ausencia de nombres de clientes y productos.
+- [ ] T6 MARCOR, cuando Francisco resuelva la duda abierta.
+
+## Registro
+
+### 2026-12-14
+
+**Checks.**
+- `test`: 45 pruebas.
+- `typecheck`: 0 errores.
+- `lint`: limpio.
+- `build` con y sin `BASE_PATH=/portfolio`.
+- `dist/` no contiene los nombres del cliente, del producto ni del prototipo.
+
+**Capturas a 1440 px.** West, CyD y Trayectoria.
+- Los períodos y la base técnica caben en la ficha.
+- En Trayectoria, los chips de West ocupan dos líneas.
