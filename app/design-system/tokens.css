@@ -1,18 +1,34 @@
+/* Paleta Tinta cálida (SPEC-002, provisional). Contraste texto/fondo calculado ≥ 4.5:1. */
 :root {
-  --canvas: #050b14;
-  --surface: #0b1726;
-  --surface-raised: #102238;
-  --ink: #f2f6fb;
-  --muted: #a7b8ca;
-  --line: #2a4158;
-  --star: #7dccff;
-  --metal: #b9c7d5;
-  --gold: #d2b46c;
-  --danger: #ff7b86;
-  --font-display: 'Sora', system-ui, sans-serif;
-  --font-reading: 'Source Sans 3', system-ui, sans-serif;
-  --font-data: 'IBM Plex Mono', ui-monospace, monospace;
-  --page-inline: clamp(1rem, 4vw, 4rem);
-  --content-max: 76rem;
-  --focus: 0 0 0 3px var(--canvas), 0 0 0 5px var(--star);
+  --canvas: #17191d;
+  --surface: #24272b;
+  --ink: #f3efe5;
+  --muted-ink: #c5bfaf;
+  --gold: #d1bb8a;
+  --action: #b6d8cb;
+  --line: #454c4d;
+  --paper: #f2e7cf;
+  --paper-ink: #30372f;
+  --paper-muted: #536052;
+  --paper-line: #b4b9ac;
+  --paper-accent: #756039;
+  /* Luz de día y de noche (SPEC-005 R3, SPEC-006). Sobre --night: --ink 14.6:1, --muted-ink 9.1:1, --gold 8.9:1, --action 10.9:1. */
+  --night: #191d2c;
+  --glow-day: rgb(209 187 138 / .13);
+  --glow-night: rgb(112 136 214 / .16);
+
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  --gutter: 32px;
+  --art-column: minmax(360px, 38%);
+  --mast-height: 69px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --duration-quick: .3s;
+  --duration-fade: .5s;
+}
+
+@media (max-width: 540px) {
+  :root { --gutter: 24px; }
 }

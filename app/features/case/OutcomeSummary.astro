@@ -1,0 +1,35 @@
+---
+import type { CaseOutcome } from '../../content/portfolio'
+
+interface Props { outcomes: CaseOutcome[]; slug: string }
+const { outcomes, slug } = Astro.props
+---
+
+{/* Resultado por trabajo (SPEC-006 R10): texto y forma; el color solo acompaña. */}
+<section class="outcomes" aria-labelledby={`resultados-${slug}`}>
+  <h2 id={`resultados-${slug}`}>Resultado por trabajo</h2>
+  <ul>
+    {outcomes.map((outcome) => (
+      <li class:list={['outcome', `outcome--${outcome.tone}`]}>
+        <span class="outcome-mark" aria-hidden="true"></span>
+        <strong>{outcome.work}</strong>
+        <span class="outcome-label">{outcome.label}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .outcomes { margin: 28px 0; }
+  .outcomes h2 { margin: 0 0 14px; font: 21px var(--font-display); color: var(--paper-ink); }
+  .outcomes ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .outcome { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px 10px; align-items: center; padding: 14px 16px; border: 1px solid var(--paper-line); }
+  .outcome strong { font: 19px var(--font-display); color: var(--paper-ink); }
+  .outcome-label { grid-column: 2; font-size: 14px; line-height: 1.45; color: var(--paper-muted); }
+  .outcome-mark { width: 14px; height: 14px; justify-self: center; transform: rotate(45deg); }
+  /* Adoptado: rombo lleno. No entregado: rombo vacío tachado. Por revisar: rombo de trazo discontinuo. */
+  .outcome--adopted { border-color: var(--paper-accent); }
+  .outcome--adopted .outcome-mark { background: var(--paper-accent); }
+  .outcome--stopped .outcome-mark { border: 2px solid var(--paper-muted); background: linear-gradient(90deg, transparent 42%, var(--paper-muted) 42% 58%, transparent 58%); }
+  .outcome--pending .outcome-mark { border: 2px dashed var(--paper-muted); }
+</style>

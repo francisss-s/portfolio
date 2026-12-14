@@ -1,8 +1,10 @@
-import { defineConfig } from 'vitest/config'
+/// <reference types="vitest/config" />
+import { getViteConfig } from 'astro/config'
 
-export default defineConfig({
+// getViteConfig habilita la Container API para renderizar componentes .astro en pruebas.
+export default getViteConfig({
   test: {
-    environment: 'jsdom',
-    setupFiles: ['./app/test/setup.ts'],
+    environment: 'node',
+    globals: true,
   },
 })

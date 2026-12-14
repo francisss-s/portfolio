@@ -29,7 +29,7 @@ jobs:
         uses: pnpm/setup@v2.1.0
         with:
           version: 11.25.0
-          runtime: node@24.20.0
+          runtime: node@26.15.0
           cache: true
           require-lockfile: true
           install: false
@@ -48,28 +48,24 @@ jobs:
         run: pnpm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
-      - name: Prepare GitHub Pages artifact
-        env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: |
-          if [ -n "$BASE_PATH" ]; then
-            cp -R "build/client${BASE_PATH}/." build/client/
-          fi
       - name: Validate static artifact
         run: |
-          test -f build/client/index.html
-          test -f build/client/proyectos/index.html
-          test -f build/client/proyectos/sistema-gestor-documental/index.html
-          test -f build/client/proyectos/planificacion-productiva-mrp/index.html
-          test -f build/client/proyectos/optimizacion-rutas/index.html
-          test -f build/client/trayectoria/index.html
-          test -f build/client/perfil/index.html
-          test -d build/client/assets
+          for page in index 404 proyectos/index trayectoria/index perfil/index contacto/index \
+            proyectos/lumoria/index proyectos/flix-finder/index proyectos/nava-yt/index proyectos/balanceo/index \
+            proyectos/fichanet/index proyectos/crocheser/index proyectos/mercadito/index \
+            trayectoria/marcor/index trayectoria/modernizacion-documental/index trayectoria/west/index \
+            proyectos/sistema-gestor-documental/index proyectos/planificacion-productiva-mrp/index proyectos/optimizacion-rutas/index; do
+            test -f "dist/${page}.html" || { echo "Falta dist/${page}.html"; exit 1; }
+          done
+          test -d dist/_astro
+          test -f dist/sitemap.xml || { echo "Falta dist/sitemap.xml"; exit 1; }
+          test -f dist/og-image.jpg || { echo "Falta dist/og-image.jpg"; exit 1; }
+          test -f dist/googled2a02cfc792ae8ad.html || { echo "Falta el archivo de verificación de Google Search Console"; exit 1; }
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: build/client
+          path: dist
 
   deploy:
     if: github.event_name != 'pull_request'

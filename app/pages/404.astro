@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Papyrus from '../ui/Papyrus.astro'
+import ReadingLayout from '../ui/ReadingLayout.astro'
+import { href } from '../lib/href'
+---
+
+<BaseLayout title="Capítulo no encontrado" description="La página que buscas no existe en el portafolio de Francisco Fuentes." indexing="noindex">
+  <ReadingLayout art="perfil" caption={{ title: 'Sin capítulo', detail: 'Volvamos al recorrido' }}>
+    <Papyrus label="Este enlace no tiene un capítulo">
+      <h1>Volvamos al recorrido.</h1>
+      <p class="deck">El contenido que buscas no está en el portafolio. Puedes volver al inicio o explorar los proyectos.</p>
+      <div class="actions">
+        <a class="text-link" href={href()}>Ir al inicio</a>
+        <a class="text-link" href={href('proyectos')}>Ver proyectos</a>
+      </div>
+    </Papyrus>
+  </ReadingLayout>
+</BaseLayout>

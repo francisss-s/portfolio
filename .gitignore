@@ -1,6 +1,9 @@
 node_modules
 dist
-build
-.react-router
+.astro
 .env
 .DS_Store
+
+# Material personal y archivos de trabajo de diseño: no se publican.
+Mis Fotos/
+figcraft/

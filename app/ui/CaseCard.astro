@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { Image } from 'astro:assets'
+import { vitralQuality, vitrales, type ArtName } from './vitrales'
+
+interface Props extends HTMLAttributes<'article'> {
+  href: string
+  art: ArtName
+  /** Une el ventanal y el título con los del caso en las transiciones; el título debe ser la pregunta del caso. */
+  caseSlug: string
+  /** Luz del grupo (SPEC-005 R3): día para el trabajo, noche para lo propio. */
+  light: 'dia' | 'noche'
+  /** Contexto en una línea: «Nombre · estado». */
+  label: string
+  title: string
+  summary: string
+  stack: readonly string[]
+  level: 2 | 3
+}
+
+const { href, art, caseSlug, light, label, title, summary, stack, level, class: extraClass, ...attrs } = Astro.props
+const Heading = level === 2 ? 'h2' : 'h3'
+const glass = vitrales[art]
+const size = glass.form === 'ventanal' ? { width: 147, height: 220 } : { width: 220, height: 220 }
+---
+
+{/* Tarjeta-ventana (SPEC-006 R3): el vitral del caso a la vista, con la luz que deja caer sobre su ficha. */}
+<article class:list={['card', `card--${light}`, extraClass]} data-vitral-source data-case={caseSlug} {...attrs}>
+  <div class="card-window">
+    <Image class="card-art" data-vitral-thumb src={glass.src} alt="" quality={vitralQuality} width={size.width} height={size.height} widths={[96, size.width, size.width * 2]} sizes={`(min-width: 600px) ${size.width}px, 64px`} loading="lazy" />
+  </div>
+  <div class="card-body">
+    <span class="card-label">{label}</span>
+    <Heading class="card-title" style={`view-transition-name: titulo-${caseSlug}; view-transition-class: titulo`}><a href={href}>{title}</a></Heading>
+    <p class="card-summary">{summary}</p>
+    {stack.length > 0 && <ul class="stack-list" aria-label="Tecnologías">{stack.map((tech) => <li>{tech}</li>)}</ul>}
+    <span class="card-cta" aria-hidden="true">Leer el caso ↗</span>
+  </div>
+</article>
+
+<style>
+  .card {
+    --cut: 18px;
+    position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: start; align-content: start;
+    padding: 20px; border: 1px solid var(--line);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    transition: border-color var(--duration-quick) ease;
+  }
+  /* La luz entra por el ventanal y cae sobre la ficha: cálida de día, azul de noche. */
+  .card--dia { background: radial-gradient(90% 55% at 50% 0%, var(--glow-day), transparent 75%), var(--surface); }
+  .card--noche { background: radial-gradient(90% 55% at 50% 0%, var(--glow-night), transparent 75%), var(--night); }
+  .card-window { display: grid; place-items: center; }
+  .card :global(.card-art) {
+    /* Medida fija: los ventanales recortados no tienen todos la misma proporción y el texto debe empezar a la misma altura. */
+    width: 64px; height: 96px; object-fit: contain; transition: filter var(--duration-quick) ease, transform var(--duration-fade) var(--ease-out);
+  }
+  .card-label { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .card-title { margin: 8px 0; font: 21px/1.2 var(--font-display); text-wrap: balance; }
+  .card-title a { color: var(--ink); text-decoration: none; transition: color var(--duration-quick) ease; }
+  /* Toda la tarjeta es el área táctil del enlace del título. */
+  .card-title a::after { content: ''; position: absolute; inset: 0; }
+  .card-summary { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted-ink); }
+  .card .stack-list { margin-top: 14px; }
+  .card-cta { display: inline-block; margin-top: 14px; font-size: 14px; color: var(--action); }
+
+  .card:is(:hover, :focus-within) { border-color: var(--gold); }
+  .card:is(:hover, :focus-within) .card-title a { color: var(--gold); }
+  .card:hover .card-cta { text-decoration: underline; text-underline-offset: 5px; }
+  .card:is(:hover, :focus-within) :global(.card-art) { filter: brightness(1.12) saturate(1.1); transform: translateY(-4px); }
+
+  @media (min-width: 600px) {
+    .card { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 32px 28px 28px; }
+    .card-window { padding-bottom: 24px; }
+    .card :global(.card-art) { width: 147px; height: 220px; }
+    .card-title { font-size: 23px; }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .card { animation: card-in linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+    }
+  }
+  @keyframes card-in { from { opacity: 0; transform: translateY(24px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .card:is(:hover, :focus-within) :global(.card-art) { transform: none; }
+  }
+</style>

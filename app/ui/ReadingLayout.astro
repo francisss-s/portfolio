@@ -1,0 +1,27 @@
+---
+import Vitral from './Vitral.astro'
+import type { ArtName } from './vitrales'
+
+interface Props {
+  art: ArtName
+  caption: { title: string; detail: string }
+  /** Slug del caso: permite volver a su miniatura con la transición del vitral. */
+  caseSlug?: string
+}
+const { art, caption, caseSlug } = Astro.props
+---
+
+<div class="reading-layout">
+  <div class="reading-art"><Vitral art={art} variant="reading" caption={caption} caseSlug={caseSlug} /></div>
+  <div class="reading-sheet"><slot /></div>
+</div>
+
+<style>
+  .reading-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
+  /* Misma columna del vitral que Inicio y Proyectos: la ventana queda siempre a la derecha. */
+  @media (min-width: 1000px) {
+    .reading-layout { grid-template-columns: minmax(0, 1fr) var(--art-column); grid-template-areas: 'sheet art'; align-items: start; }
+    .reading-art { grid-area: art; align-self: stretch; }
+    .reading-sheet { grid-area: sheet; }
+  }
+</style>

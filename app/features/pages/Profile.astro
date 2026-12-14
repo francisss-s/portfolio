@@ -1,0 +1,58 @@
+---
+import PageOpening from '../../ui/PageOpening.astro'
+import StackLayers from './StackLayers.astro'
+import { profilePage } from '../../content/pages'
+import { href } from '../../lib/href'
+---
+
+{/* Perfil editorial (SPEC-006 R6): principios en columnas, herramientas por capa e inspiración aparte. */}
+<PageOpening eyebrow={profilePage.label} art="perfil" deck={profilePage.deck}>
+  {profilePage.title[0]}<br /><em>{profilePage.title[1]}</em>
+</PageOpening>
+
+<section class="principles" aria-labelledby="heading-principios">
+  <h2 id="heading-principios" class="visually-hidden">Cómo trabajo</h2>
+  <ol>
+    {profilePage.principles.map((principle, index) => (
+      <li>
+        <span class="principle-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <span class="eyebrow">{principle.label}</span>
+        <h3>{principle.heading}</h3>
+        <p>{principle.body}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<StackLayers />
+
+<section class="inspiration" aria-labelledby="heading-inspiracion">
+  <span class="eyebrow">{profilePage.inspiration.label}</span>
+  <div class="inspiration-body">
+    <h2 id="heading-inspiracion">{profilePage.inspiration.heading}</h2>
+    <div>{profilePage.inspiration.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+  </div>
+  <a class="primary-link" href={href('contacto')}>Conversemos <span aria-hidden="true">↗</span></a>
+</section>
+
+<style>
+  .principles { padding: 8px var(--gutter) 56px; }
+  .principles ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .principles li { position: relative; padding: 28px 0 28px; border-bottom: 1px solid var(--line); }
+  .principle-number { display: block; margin-bottom: 12px; font: 56px/1 var(--font-display); color: var(--gold); opacity: .55; }
+  .principles h3 { margin: 10px 0 10px; font: 25px/1.2 var(--font-display); color: var(--ink); }
+  .principles p { max-width: 46ch; margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted-ink); }
+
+  .inspiration { display: grid; gap: 20px; justify-items: start; padding: 64px var(--gutter); }
+  .inspiration-body { display: grid; gap: 16px 56px; max-width: 1040px; }
+  .inspiration h2 { margin: 0; font: italic 34px/1.15 var(--font-display); color: var(--gold); }
+  .inspiration p { max-width: 62ch; margin: 0 0 14px; font-size: 16px; line-height: 1.75; color: var(--muted-ink); }
+
+  @media (min-width: 800px) {
+    .principles ol { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+    .principles li { padding: 32px 32px 36px 0; border-bottom: 0; }
+    .principles li + li { padding-left: 32px; border-left: 1px solid var(--line); }
+    .inspiration-body { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .inspiration h2 { font-size: 42px; }
+  }
+</style>

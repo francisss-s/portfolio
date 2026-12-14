@@ -1,0 +1,42 @@
+---
+import type { CaseSection } from '../../content/portfolio'
+
+interface Props { steps: NonNullable<CaseSection['steps']> }
+const { steps } = Astro.props
+---
+
+{/* Flujo de un proceso (SPEC-006 R8): una lista ordenada que se dibuja como pasos conectados. */}
+<ol class="steps flow">
+  {steps.map((step) => (
+    <li>
+      <strong>{step.title}</strong>
+      <span>{step.body}</span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .flow { display: grid; gap: 0; margin: 8px 0 0; padding: 0; list-style: none; counter-reset: paso; }
+  .flow li { position: relative; padding: 0 0 24px 52px; counter-increment: paso; }
+  /* Rombo numerado y trazo hacia el paso siguiente: vertical en la hoja angosta. */
+  .flow li::before {
+    content: counter(paso); position: absolute; top: 0; left: 4px; display: grid; place-items: center; width: 30px; height: 30px;
+    font: 15px var(--font-display); color: var(--paper); background: var(--paper-accent);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  .flow li:not(:last-child)::after { content: ''; position: absolute; top: 34px; bottom: 4px; left: 18px; width: 2px; background: var(--paper-line); }
+  .flow strong { display: block; margin-top: 4px; font: 19px/1.25 var(--font-display); color: var(--paper-ink); }
+  .flow span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.6; color: var(--paper-muted); }
+
+  /* Con espacio en la hoja, el flujo se lee de izquierda a derecha, con una flecha entre pasos. */
+  @container hoja (min-width: 720px) {
+    .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .flow li { padding: 46px 0 0; }
+    .flow li::before { left: 0; }
+    .flow li:not(:last-child)::after { top: 14px; bottom: auto; left: 40px; right: -12px; width: auto; height: 2px; }
+    .flow li:not(:last-child) strong::after {
+      content: ''; position: absolute; top: 9px; right: -14px; width: 12px; height: 12px;
+      background: var(--paper-line); clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+  }
+</style>
